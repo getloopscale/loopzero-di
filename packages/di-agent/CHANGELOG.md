@@ -88,18 +88,18 @@
 
 ### Patch Changes
 
-- 5bb0600: O peer range do `loopzero-di` deixa de prometer uma versão em que o pacote não funciona.
+- 5bb0600: The `loopzero-di` peer range no longer promises a version in which the package does not work.
 
-  Declarava `^0.1.0-next.0 || ^0.2.0`, e o piso resolvível disso é `0.1.0` — que **não exporta
-  `METADATA_KEYS`**, um símbolo que `src/` importa. Um consumidor que resolvesse para 0.1.0 instalava
-  sem erro e partia nos decorators.
+  It declared `^0.1.0-next.0 || ^0.2.0`, and the lowest resolvable version of that is `0.1.0`, which **does not export
+  `METADATA_KEYS`**, a symbol that `src/` imports. A consumer that resolved to 0.1.0 installed
+  without error and broke in the decorators.
 
-  Medido antes de escrever o novo range, versão a versão: `0.1.0` não tem o símbolo, `0.1.1` tem,
-  `0.2.0` tem. O range passa a ser `>=0.1.1 <0.3`, que é o que a suíte prova.
+  Measured version by version before writing the new range: `0.1.0` lacks the symbol, `0.1.1` has it,
+  `0.2.0` has it. The range is now `>=0.1.1 <0.3`, which is what the suite proves.
 
-  Encontrado pelo leg `suite at the bottom of every declared range` do dep-check, que instala o piso
-  de cada range declarado e corre os testes contra ele — 31 falharam. É a única forma de um piso
-  mentiroso aparecer: nada mais no CI instala a versão mínima.
+  Found by the dep-check leg `suite at the bottom of every declared range`, which installs the lowest version
+  of each declared range and runs the tests against it: 31 failed. It is the only way a false lower bound
+  can surface: nothing else in CI installs the minimum version.
 
 All notable changes to `loopzero-di-agent` are documented in this file.
 

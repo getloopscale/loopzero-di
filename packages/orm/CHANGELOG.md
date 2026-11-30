@@ -35,17 +35,17 @@
 
 ### Patch Changes
 
-- 302a9eb: O peer range do `loopzero-di` deixa de prometer versões em que o pacote não funciona.
+- 302a9eb: The `loopzero-di` peer range no longer promises versions in which the package does not work.
 
-  `0.2.0` declarava `^0.1.0 || ^0.2.0`, e nenhuma 0.1.x atende ao que o `src/` usa. Um consumidor
-  que resolvesse para o piso instalava sem `ERESOLVE` e sem aviso de peer, e partia depois — em
-  `0.1.0`, com `TypeError: decorator is not a function` dentro do `reflect-metadata`, longe do range
-  que causou; em `0.1.1`, com `OrmConfigurationError: @Transactional run: no DataSource bound to
+  `0.2.0` declared `^0.1.0 || ^0.2.0`, and no 0.1.x satisfies what `src/` uses. A consumer
+  that resolved to the lower bound installed without `ERESOLVE` and without a peer warning, and broke later: on
+  `0.1.0`, with `TypeError: decorator is not a function` inside `reflect-metadata`, far from the range
+  that caused it; on `0.1.1`, with `OrmConfigurationError: @Transactional run: no DataSource bound to
 instance`.
 
-  Medido versão a versão rodando a suíte contra cada piso, não deduzido da presença de um símbolo:
-  `0.1.0` não exporta `PostConstruct`, `0.1.1` exporta mas o `@Transactional` gerido pelo container
-  ainda quebra, `0.2.0` passa. O range passa a ser `^0.2.0` (getloopscale/loopzero-di#44).
+  Measured version by version by running the suite against each lower bound, not inferred from the presence of a symbol:
+  `0.1.0` does not export `PostConstruct`, `0.1.1` exports it but the container-managed `@Transactional`
+  still breaks, `0.2.0` passes. The range is now `^0.2.0` (getloopscale/loopzero-di#44).
 
 All notable changes to `loopzero-orm` are documented in this file.
 
