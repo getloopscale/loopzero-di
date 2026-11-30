@@ -1,7 +1,7 @@
 {
-  "name": "@getloopscale/loopzero-orm",
+  "name": "loopzero-orm",
   "version": "0.1.0",
-  "description": "Repository pattern + @InjectRepository decorator + agent-aware columns + @Transactional + schema export polyglot over drizzle-orm, consuming @getloopscale/loopzero-di for inversion of control. NestJS TypeORM-equivalent DX for the loopzero ecosystem.",
+  "description": "Repository pattern + @InjectRepository decorator + agent-aware columns + @Transactional + schema export polyglot over drizzle-orm, consuming loopzero-di for inversion of control. NestJS TypeORM-equivalent DX for the loopzero ecosystem.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/getloopscale/loopzero-di#readme",
   "bugs": "https://github.com/getloopscale/loopzero-di/issues",
@@ -66,7 +66,7 @@
     "LoopZero"
   ],
   "peerDependencies": {
-    "@getloopscale/loopzero-di": ">=0.1.0 <1.0.0",
+    "loopzero-di": ">=0.1.0 <1.0.0",
     "drizzle-orm": ">=0.36.0",
     "reflect-metadata": "^0.2.0"
   },
@@ -80,7 +80,7 @@
     "@stryker-mutator/core": "^9.6.1",
     "@stryker-mutator/vitest-runner": "^9.6.1",
     "@swc/core": "^1.15.40",
-    "@getloopscale/loopzero-di": "workspace:*",
+    "loopzero-di": "workspace:*",
     "@types/better-sqlite3": "^7.6.13",
     "@vitest/coverage-v8": "^4.1.8",
     "better-sqlite3": "^11.10.0",

@@ -1,5 +1,5 @@
 import "reflect-metadata";
-import { METADATA_KEYS } from "@getloopscale/loopzero-di";
+import { METADATA_KEYS } from "loopzero-di";
 import { describe, expect, it } from "vitest";
 import { AGENT_METADATA_KEYS, readToolMetadata, Tool } from "../src/index.js";
 
@@ -10,11 +10,11 @@ describe("AGENT_METADATA_KEYS", () => {
     expect(keys).toHaveLength(16);
   });
 
-  it.each(keys)("%s equals the @getloopscale/loopzero-di value", (k) => {
+  it.each(keys)("%s equals the loopzero-di value", (k) => {
     expect(AGENT_METADATA_KEYS[k]).toBe(METADATA_KEYS[k]);
   });
 
-  it("reads @Tool back, and reads metadata written under the @getloopscale/loopzero-di key", () => {
+  it("reads @Tool back, and reads metadata written under the loopzero-di key", () => {
     class A {
       @Tool({ name: "t", description: "d" })
       run(): void {}

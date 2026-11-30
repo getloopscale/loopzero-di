@@ -12,15 +12,15 @@
 // diagnostic is mapped back to the artifact and line that claimed it.
 //
 // WORKSPACE SPECIFIERS ARE RESOLVED BY AN EXPLICIT `paths` MAP, NOT BY WHERE THE PROBE STANDS. No
-// package here self-links — `@getloopscale/loopzero-di` does not depend on itself, and `@getloopscale/loopzero-orm` links
-// `@getloopscale/loopzero-di` but not the reverse — so standing the probe in the document's own package would
+// package here self-links — `loopzero-di` does not depend on itself, and `loopzero-orm` links
+// `loopzero-di` but not the reverse — so standing the probe in the document's own package would
 // leave a package's own README unable to resolve the package it documents. The map is built from
 // each package's own `exports` field and points at the emitted declarations, which is the same file
 // a consumer installs.
 //
-// EXTERNAL SPECIFIERS ARE CHECKED WHERE THE READER STANDS. `@getloopscale/loopzero-sdk`, `drizzle-orm` and
-// `better-sqlite3` are versioned dependencies of ONE package each — the SDK of `@getloopscale/loopzero-di-agent`,
-// the other two of `@getloopscale/loopzero-orm` — so a probe is compiled from inside the package that owns the
+// EXTERNAL SPECIFIERS ARE CHECKED WHERE THE READER STANDS. `loopzero-sdk`, `drizzle-orm` and
+// `better-sqlite3` are versioned dependencies of ONE package each — the SDK of `loopzero-di-agent`,
+// the other two of `loopzero-orm` — so a probe is compiled from inside the package that owns the
 // document, falling back to the repository root. An external the workspace does not install at all
 // is out of scope and counted, not failed: this repository does not choose what a reader installs.
 //
@@ -288,7 +288,7 @@ const checkedNames = checked.reduce((total, claim) => total + claim.names.length
 
 if (outOfScope.length > 0) {
   // Named per FILE, not per specifier. Whether a package resolves depends on where the reader of
-  // that document stands: `drizzle-orm` is linked in `@getloopscale/loopzero-orm` and absent from `@getloopscale/loopzero-di`,
+  // that document stands: `drizzle-orm` is linked in `loopzero-orm` and absent from `loopzero-di`,
   // so a report keyed by specifier alone would say "not installed" about something that is, and
   // give nobody a place to go and look.
   console.log(

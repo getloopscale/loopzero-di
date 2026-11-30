@@ -8,7 +8,7 @@
 // THE LIST COMES FROM THE MANIFEST, NEVER FROM THE DISK. That is the whole design, and it is
 // written here because reading the disk instead has already cost this repository twice. A first
 // measurement walked `packages/*/dist/index.d.ts` and reported 46.0% coverage — it had never seen
-// `@getloopscale/loopzero-orm/schema-export`, a declared subpath sitting at 0%. Separately, a gate ported from a
+// `loopzero-orm/schema-export`, a declared subpath sitting at 0%. Separately, a gate ported from a
 // sibling repository read `exports["."].types` and resolved nothing at all here, because these
 // packages nest their conditions. A path that is published but unseen is the failure both gates
 // exist to prevent, so the `exports` map — the same map a consumer's resolver reads — is the only

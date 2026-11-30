@@ -16,11 +16,11 @@ export interface WorkflowOptions {
  * Mark a class as a workflow.
  *
  * This is the class-level marker only. The steps are declared with `@Step` on the methods, and
- * `buildWorkflow` compiles the two together into a runnable `@getloopscale/loopzero-sdk` Workflow — which makes
+ * `buildWorkflow` compiles the two together into a runnable `loopzero-sdk` Workflow — which makes
  * it the one decorator in this package with a consumer that ships here.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  */
 export function Workflow(options: WorkflowOptions = {}): ClassDecorator {
   return (target) => {

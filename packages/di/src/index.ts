@@ -1,4 +1,4 @@
-// Public surface of `@getloopscale/loopzero-di`. See README.md for usage examples.
+// Public surface of `loopzero-di`. See README.md for usage examples.
 
 export { Container } from "./container.js";
 export { Inject } from "./decorators/inject.js";

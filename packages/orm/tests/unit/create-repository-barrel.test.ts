@@ -3,14 +3,14 @@
  *
  * The CRUD test imports from `src/repository.js` (DI-isolation). This separate,
  * DI-tolerant test asserts `createRepository` is reachable from the package's
- * public entry (`@getloopscale/loopzero-orm`) so a future barrel refactor can't silently drop
- * it. Loads `src/index.js` (which transitively pulls `@getloopscale/loopzero-di`).
+ * public entry (`loopzero-orm`) so a future barrel refactor can't silently drop
+ * it. Loads `src/index.js` (which transitively pulls `loopzero-di`).
  */
 import { describe, expect, it } from "vitest";
 import { createRepository } from "../../src/index.js";
 
 describe("createRepository public barrel", () => {
-  it("is exported from the @getloopscale/loopzero-orm entry", () => {
+  it("is exported from the loopzero-orm entry", () => {
     expect(typeof createRepository).toBe("function");
   });
 });

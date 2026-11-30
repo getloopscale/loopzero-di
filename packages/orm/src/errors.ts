@@ -1,7 +1,7 @@
 /**
  * Base class for every error this package raises.
  *
- * Catch this to handle anything from `@getloopscale/loopzero-orm` without naming each subclass, and catch a
+ * Catch this to handle anything from `loopzero-orm` without naming each subclass, and catch a
  * subclass when the response differs: a configuration fault needs a deploy, a validation fault
  * needs a different call.
  */

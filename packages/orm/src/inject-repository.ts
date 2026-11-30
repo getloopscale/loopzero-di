@@ -1,4 +1,4 @@
-import { Inject } from "@getloopscale/loopzero-di";
+import { Inject } from "loopzero-di";
 import { getRepositoryToken } from "./tokens.js";
 
 /**

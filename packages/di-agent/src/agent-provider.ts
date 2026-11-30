@@ -1,10 +1,10 @@
-import { type Container, type FactoryProvider, Scope } from "@getloopscale/loopzero-di";
+import { type Container, type FactoryProvider, Scope } from "loopzero-di";
 
 import { AGENT_TOKEN } from "./tokens.js";
 
 /**
  * Options accepted by `createAgentProvider()`. Mirrors the public
- * `AgentOptions` from `@getloopscale/loopzero-sdk` but kept structural so this package
+ * `AgentOptions` from `loopzero-sdk` but kept structural so this package
  * does not have a hard import dependency on the SDK's type tree.
  *
  * The factory `async () => Agent.create(options)` is provided by the
@@ -14,7 +14,7 @@ import { AGENT_TOKEN } from "./tokens.js";
 export interface CreateAgentProviderOptions<TAgent> {
   /**
    * Factory function that produces a fresh Agent per REQUEST.
-   * Typically `() => Agent.create({...})` from `@getloopscale/loopzero-sdk`.
+   * Typically `() => Agent.create({...})` from `loopzero-sdk`.
    */
   factory: () => TAgent | Promise<TAgent>;
   /**
@@ -41,9 +41,9 @@ export interface CreateSeededAgentProviderOptions<TSeed, TAgent> {
  * Build a `FactoryProvider` that materializes an Agent on demand.
  *
  * @example
- *   import { Agent } from "@getloopscale/loopzero-sdk";
- *   import { Module } from "@getloopscale/loopzero-di";
- *   import { createAgentProvider } from "@getloopscale/loopzero-di-agent";
+ *   import { Agent } from "loopzero-sdk";
+ *   import { Module } from "loopzero-di";
+ *   import { createAgentProvider } from "loopzero-di-agent";
  *
  *   @Module({
  *     providers: [

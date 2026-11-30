@@ -50,15 +50,15 @@ importers:
 
   packages/di-agent:
     devDependencies:
-      '@getloopscale/loopzero-di':
-        specifier: workspace:*
-        version: link:../di
-      '@getloopscale/loopzero-sdk':
-        specifier: ^0.1.0
-        version: 0.1.0
       '@swc/core':
         specifier: ^1.15.40
         version: 1.15.41
+      loopzero-di:
+        specifier: workspace:*
+        version: link:../di
+      loopzero-sdk:
+        specifier: ^0.1.0
+        version: 0.1.0
       reflect-metadata:
         specifier: ^0.2.0
         version: 0.2.2
@@ -86,9 +86,6 @@ importers:
       '@electric-sql/pglite':
         specifier: ^0.5.10
         version: 0.5.10
-      '@getloopscale/loopzero-di':
-        specifier: workspace:*
-        version: link:../di
       '@stryker-mutator/core':
         specifier: ^9.6.1
         version: 9.6.1(@types/node@22.19.21)
@@ -110,6 +107,9 @@ importers:
       drizzle-orm:
         specifier: ^0.36.4
         version: 0.36.4(@electric-sql/pglite@0.5.10)(@types/better-sqlite3@7.6.13)(better-sqlite3@11.10.0)
+      loopzero-di:
+        specifier: workspace:*
+        version: link:../di
       reflect-metadata:
         specifier: ^0.2.0
         version: 0.2.2
@@ -574,57 +574,6 @@ packages:
 
   '@gerrit0/mini-shiki@3.23.0':
     resolution: {integrity: sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg==}
-
-  '@getloopscale/loopzero-sdk@0.1.0':
-    resolution: {integrity: sha512-KsNmQpVMQDhCXFdFj8JnAESEquKGNgMOZyWAxwCgwhc+OpZx6JiguJweu88GWjvL3diIsHJDPBpWA51DBdaOJA==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      '@lancedb/lancedb': ^0.30.0
-      '@opentelemetry/api': ^1.9.0
-      '@opentelemetry/exporter-metrics-otlp-http': ^0.223.0
-      '@opentelemetry/exporter-prometheus': ^0.223.0
-      '@opentelemetry/exporter-trace-otlp-http': ^0.223.0
-      '@opentelemetry/resources': ^2.0.0
-      '@opentelemetry/sdk-logs': ^0.223.0
-      '@opentelemetry/sdk-metrics': ^2.0.0
-      '@opentelemetry/sdk-trace-base': ^2.0.0
-      '@types/ws': '>=8.0.0'
-      better-sqlite3: ^12.0.0
-      onnxruntime-node: '>=1.17.0'
-      proper-lockfile: ^4.1.2
-      sqlite-vec: ^0.1.0
-      ws: '>=8.0.0'
-    peerDependenciesMeta:
-      '@lancedb/lancedb':
-        optional: true
-      '@opentelemetry/api':
-        optional: true
-      '@opentelemetry/exporter-metrics-otlp-http':
-        optional: true
-      '@opentelemetry/exporter-prometheus':
-        optional: true
-      '@opentelemetry/exporter-trace-otlp-http':
-        optional: true
-      '@opentelemetry/resources':
-        optional: true
-      '@opentelemetry/sdk-logs':
-        optional: true
-      '@opentelemetry/sdk-metrics':
-        optional: true
-      '@opentelemetry/sdk-trace-base':
-        optional: true
-      '@types/ws':
-        optional: true
-      better-sqlite3:
-        optional: true
-      onnxruntime-node:
-        optional: true
-      proper-lockfile:
-        optional: true
-      sqlite-vec:
-        optional: true
-      ws:
-        optional: true
 
   '@inquirer/ansi@2.0.7':
     resolution: {integrity: sha512-3eTuUO1vH2cZm2ZKHeQxnOqlTi9EfZDGgIe3BL3I4u+rJHocr9Fz86M4fjYABPvFnQG/gGK551HqDiIcETwU6Q==}
@@ -1942,6 +1891,57 @@ packages:
   lodash.startcase@4.4.0:
     resolution: {integrity: sha512-+WKqsK294HMSc2jEbNgpHpd0JfIBhp7rEV4aqXWqFr6AlXov+SlcgB1Fv01y2kGe3Gc8nMW7VA0SrGuSkRfIEg==}
 
+  loopzero-sdk@0.1.0:
+    resolution: {integrity: sha512-YxgWvFGmzGckUTiDeZwKgWQXSWqnY68/s5b9qTH+xCHD+uCtMtFjWbArbqfG2VNAv5qcFE7/Vu+UYLC9rz7iSw==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@lancedb/lancedb': ^0.30.0
+      '@opentelemetry/api': ^1.9.0
+      '@opentelemetry/exporter-metrics-otlp-http': ^0.223.0
+      '@opentelemetry/exporter-prometheus': ^0.223.0
+      '@opentelemetry/exporter-trace-otlp-http': ^0.223.0
+      '@opentelemetry/resources': ^2.0.0
+      '@opentelemetry/sdk-logs': ^0.223.0
+      '@opentelemetry/sdk-metrics': ^2.0.0
+      '@opentelemetry/sdk-trace-base': ^2.0.0
+      '@types/ws': '>=8.0.0'
+      better-sqlite3: ^12.0.0
+      onnxruntime-node: '>=1.17.0'
+      proper-lockfile: ^4.1.2
+      sqlite-vec: ^0.1.0
+      ws: '>=8.0.0'
+    peerDependenciesMeta:
+      '@lancedb/lancedb':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      '@opentelemetry/exporter-metrics-otlp-http':
+        optional: true
+      '@opentelemetry/exporter-prometheus':
+        optional: true
+      '@opentelemetry/exporter-trace-otlp-http':
+        optional: true
+      '@opentelemetry/resources':
+        optional: true
+      '@opentelemetry/sdk-logs':
+        optional: true
+      '@opentelemetry/sdk-metrics':
+        optional: true
+      '@opentelemetry/sdk-trace-base':
+        optional: true
+      '@types/ws':
+        optional: true
+      better-sqlite3:
+        optional: true
+      onnxruntime-node:
+        optional: true
+      proper-lockfile:
+        optional: true
+      sqlite-vec:
+        optional: true
+      ws:
+        optional: true
+
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
@@ -3100,12 +3100,6 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.0.2
 
-  '@getloopscale/loopzero-sdk@0.1.0':
-    dependencies:
-      croner: 9.1.0
-      jsonrepair: 3.15.0
-      zod: 4.4.3
-
   '@inquirer/ansi@2.0.7': {}
 
   '@inquirer/checkbox@5.2.1(@types/node@22.19.21)':
@@ -4184,6 +4178,12 @@ snapshots:
   lodash.groupby@4.6.0: {}
 
   lodash.startcase@4.4.0: {}
+
+  loopzero-sdk@0.1.0:
+    dependencies:
+      croner: 9.1.0
+      jsonrepair: 3.15.0
+      zod: 4.4.3
 
   lru-cache@5.1.1:
     dependencies:

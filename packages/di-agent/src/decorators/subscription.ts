@@ -12,9 +12,9 @@ export interface SubscriptionOptions {
  * Declare a property as a subscription to an event stream.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/subscription).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/subscription).
  */
 export function Subscription(options: SubscriptionOptions): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -27,7 +27,7 @@ export function Subscription(options: SubscriptionOptions): PropertyDecorator {
 
 /** Every `@Subscription` on a class, keyed by the property it was applied to.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/subscription).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/subscription).
  */
 export function readSubscriptionMetadata(
   target: abstract new (...args: never) => unknown,

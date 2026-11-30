@@ -3,9 +3,9 @@
 Changes to the repository itself — licensing, tooling, workflow and
 repository-wide sweeps. Changes to a published package are recorded in that
 package's own changelog:
-[`@getloopscale/loopzero-di`](packages/di/CHANGELOG.md),
-[`@getloopscale/loopzero-di-agent`](packages/di-agent/CHANGELOG.md),
-[`@getloopscale/loopzero-orm`](packages/orm/CHANGELOG.md).
+[`loopzero-di`](packages/di/CHANGELOG.md),
+[`loopzero-di-agent`](packages/di-agent/CHANGELOG.md),
+[`loopzero-orm`](packages/orm/CHANGELOG.md).
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -30,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **ci:** per-commit package previews via pkg.pr.new. A fix here is unverifiable from a sibling
   repository until it is on a registry, and this ecosystem has nine interdependent publishable
-  repositories — measured 2026-08-31, `@getloopscale/loopzero-http` reached 2.0.0 in one while three packages in
+  repositories — measured 2026-08-31, `loopzero-http` reached 2.0.0 in one while three packages in
   another declared a range excluding it, and nothing found out until a release gate ran. Previews
   cost nothing and burn no npm version, so they are the first thing to reach for; the snapshot path
   is for when the answer has to come from registry.npmjs.org specifically.
@@ -49,7 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- The packages in this repository are published without an npm scope as `loopzero-di`, `loopzero-di-agent` and `loopzero-orm`, starting again at `0.1.0`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - Node pinned to 22.12.0 and pnpm to 10.34.1 across the repository, resolved from `.nvmrc` and
   `packageManager` so each has a single place to change. CI previously tested the newest 22.x and
   never the 22.12.0 floor that `engines` declares (#38)
@@ -65,7 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   attach to nothing and ship invisible.
   The entry list comes from each package's `exports` map, never from a walk of `dist/`: a first
   measurement that read the disk reported 46.0% while never having seen
-  `@getloopscale/loopzero-orm/schema-export`, a declared subpath sitting at 0%. Both module formats are
+  `loopzero-orm/schema-export`, a declared subpath sitting at 0%. Both module formats are
   measured, and the gate fails when the ESM and CJS surfaces classify any symbol differently —
   comparing the files byte-for-byte would go red on a per-format banner and earn the exception
   that silences a gate.

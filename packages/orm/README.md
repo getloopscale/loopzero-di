@@ -1,13 +1,13 @@
-# @getloopscale/loopzero-orm
+# loopzero-orm
 
-Repository pattern + `@InjectRepository` decorator + agent-aware columns + `@Transactional` + schema export polyglot over `drizzle-orm`, consuming `@getloopscale/loopzero-di` for inversion of control.
+Repository pattern + `@InjectRepository` decorator + agent-aware columns + `@Transactional` + schema export polyglot over `drizzle-orm`, consuming `loopzero-di` for inversion of control.
 
 NestJS TypeORM-equivalent DX for the loopzero ecosystem, but built on Drizzle (Apache-2.0, edge-runtime ready, zero codegen).
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-orm @getloopscale/loopzero-di reflect-metadata drizzle-orm
+pnpm add loopzero-orm loopzero-di reflect-metadata drizzle-orm
 pnpm add -D drizzle-kit
 ```
 
@@ -29,8 +29,8 @@ import "reflect-metadata";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
-import { Container, Injectable } from "@getloopscale/loopzero-di";
-import { OrmModule, Repository, InjectRepository } from "@getloopscale/loopzero-orm";
+import { Container, Injectable } from "loopzero-di";
+import { OrmModule, Repository, InjectRepository } from "loopzero-orm";
 
 const users = sqliteTable("users", {
   id: text("id").primaryKey(),
@@ -67,7 +67,7 @@ class UserService {
 Wrap a flow with `withAgentContext({...})` and any column matching `agentId`, `runId`, or `conversationId` will be auto-filled on `insert`/`update`:
 
 ```typescript
-import { withAgentContext } from "@getloopscale/loopzero-orm";
+import { withAgentContext } from "loopzero-orm";
 
 await withAgentContext({ agentId: "agent-123", runId: "run-456" }, async () => {
   await repo.insert({ id: "u1", name: "Ada" });
@@ -85,7 +85,7 @@ instance with `bindDataSourceToInstance` in a `@PostConstruct` hook. Without tha
 transactional method rejects with `OrmConfigurationError`.
 
 ```typescript
-import { Inject, Injectable, PostConstruct } from "@getloopscale/loopzero-di";
+import { Inject, Injectable, PostConstruct } from "loopzero-di";
 import { integer, pgTable, text } from "drizzle-orm/pg-core";
 import {
   bindDataSourceToInstance,
@@ -94,7 +94,7 @@ import {
   ORM_DATA_SOURCE_TOKEN,
   type Repository,
   Transactional,
-} from "@getloopscale/loopzero-orm";
+} from "loopzero-orm";
 
 const accounts = pgTable("accounts", {
   id: text("id").primaryKey(),
@@ -130,8 +130,8 @@ class TransferService {
 Register it with a driver whose transactions are asynchronous, such as `node-postgres`:
 
 ```typescript
-import { Container } from "@getloopscale/loopzero-di";
-import { OrmModule } from "@getloopscale/loopzero-orm";
+import { Container } from "loopzero-di";
+import { OrmModule } from "loopzero-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 
 const db = drizzle(process.env.DATABASE_URL!, { schema: { accounts } });
@@ -161,7 +161,7 @@ inside.
 ## Schema export (polyglot)
 
 ```typescript
-import { exportSchemas } from "@getloopscale/loopzero-orm/schema-export";
+import { exportSchemas } from "loopzero-orm/schema-export";
 
 const schemas = exportSchemas({ users });
 // schemas.users is JSON Schema 7 — consumable by SQLAlchemy, Tortoise, Pydantic, etc.

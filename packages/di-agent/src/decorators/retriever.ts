@@ -12,9 +12,9 @@ export interface RetrieverOptions {
  * Declare a property as the retrieval step of a RAG pipeline.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function Retriever(options: RetrieverOptions): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -27,7 +27,7 @@ export function Retriever(options: RetrieverOptions): PropertyDecorator {
 
 /** Every `@Retriever` on a class, keyed by the property it was applied to.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function readRetrieverMetadata(
   target: abstract new (...args: never) => unknown,

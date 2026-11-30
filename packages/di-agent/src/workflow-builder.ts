@@ -1,6 +1,6 @@
 /**
  * `buildWorkflow` — compile a `@Step`-decorated class instance into a
- * `@getloopscale/loopzero-sdk` `Workflow`.
+ * `loopzero-sdk` `Workflow`.
  *
  * This is the materializer/bridge for the decorator-driven workflow authoring
  * surface. It COMPOSES the existing `Workflow` engine — it
@@ -10,10 +10,10 @@
  * the next step. Branching/fan-out remains the imperative `Workflow` surface.
  *
  * NOTE: this module (unlike the metadata-only decorators) imports the
- * `@getloopscale/loopzero-sdk` peer dependency — it is the bridge layer.
+ * `loopzero-sdk` peer dependency — it is the bridge layer.
  */
 
-import { fn, Workflow } from "@getloopscale/loopzero-sdk/workflow";
+import { fn, Workflow } from "loopzero-sdk/workflow";
 import type { DecoratedClass } from "./decorators/decorated-class.js";
 import { readStepMetadata, type StepMetadata } from "./decorators/step.js";
 import { readWorkflowMetadata } from "./decorators/workflow.js";

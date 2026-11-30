@@ -1,7 +1,7 @@
-import { Container, Injectable } from "@getloopscale/loopzero-di";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { Container, Injectable } from "loopzero-di";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   getRepositoryToken,

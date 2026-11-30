@@ -6,15 +6,15 @@
 
 - The 16 agent keys in `METADATA_KEYS` (`SANDBOX`, `SUBAGENT`, `SQUAD`, `STEP`, `HITL`, `AUTO_SUMMARIZE`,
   `TOOL`, `WORKFLOW`, `EVAL`, `CRON`, `SUBSCRIPTION`, `AUTH`, `RETRIEVER`, `RERANKER`, `TEXT_SPLITTER`,
-  `MEMORY_SCOPE`) are marked `@deprecated`. `@getloopscale/loopzero-di-agent` owns them as `AGENT_METADATA_KEYS`.
+  `MEMORY_SCOPE`) are marked `@deprecated`. `loopzero-di-agent` owns them as `AGENT_METADATA_KEYS`.
   Values are unchanged; they are removed in the next major.
 
 ## 0.3.1
 
 ### Patch Changes
 
-- 12e1f8a: The workspace declares `0.3.0`, the first release with `requestSeed`, so the `@getloopscale/loopzero-di` peer range
-  of `@getloopscale/loopzero-di-agent` (`>=0.3.0 <0.4`) is satisfied by what the workspace installs. The release
+- 12e1f8a: The workspace declares `0.3.0`, the first release with `requestSeed`, so the `loopzero-di` peer range
+  of `loopzero-di-agent` (`>=0.3.0 <0.4`) is satisfied by what the workspace installs. The release
   publishes 0.3.1.
 - c03efc6: `Container.runInRequest(callback, { seed })` carries a per-request value, read with
   `container.requestSeed<T>()`. It throws `ScopeViolationError` outside a request and the new
@@ -49,7 +49,7 @@
   Cycles are now keyed on an identity table. The rotation that makes the key independent of which node
   the walk entered on is unchanged.
 
-All notable changes to `@getloopscale/loopzero-di` are documented in this file.
+All notable changes to `loopzero-di` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -93,8 +93,8 @@ decorator.`, with two spaces where the identity belongs and nothing to search fo
 ### Changed
 
 - `repository`, `homepage` and `bugs` now point at `getloopscale/loopzero-di`. They pointed at `getloopscale/loopzero-sdk`, so every "Repository" and "Report issues" link on npm led to a project that does not host this package.
-- The package description no longer names `@getloopscale/loopzero-http-decorators`, which does not exist. The package is `@getloopscale/loopzero-http`.
-- The README no longer carries a Portuguese clause, and says plainly where `@getloopscale/loopzero-http` ships from.
+- The package description no longer names `loopzero-http-decorators`, which does not exist. The package is `loopzero-http`.
+- The README no longer carries a Portuguese clause, and says plainly where `loopzero-http` ships from.
 - JSDoc on the public surface no longer cites ADRs, audit findings, plan tasks or edge-case identifiers that exist in no repository a reader can reach. The rationale each citation stood for is now written inline, so it survives into the published type declarations.
 - `Primary` now declares its parameter as a constructor type rather than `Function`. `Function` is the widest callable type there is, so it documented nothing and admitted values that are not classes. Any class you could already decorate still type-checks.
 
@@ -118,7 +118,7 @@ decorator.`, with two spaces where the identity belongs and nothing to search fo
 
 ### Patch Changes
 
-- Add `METADATA_KEYS.SQUAD` (`"getloopscale:di:squad"`) and `METADATA_KEYS.STEP` (`"getloopscale:di:step"`) — new metadata keys backing the `@Squad()` and `@Step()` decorators in `@getloopscale/loopzero-di-agent`. Shipped as a patch (additive values on the existing exported `METADATA_KEYS`) to keep `@getloopscale/loopzero-di-agent` and the in-progress `@getloopscale/loopzero-orm` (prerelease `0.1.0-next.1`) inside their `^0.1.0` peer range — a `minor` (`0.2.0`) would fall outside `^0.1.x` and force both dependents to `1.0.0`.
+- Add `METADATA_KEYS.SQUAD` (`"getloopscale:di:squad"`) and `METADATA_KEYS.STEP` (`"getloopscale:di:step"`) — new metadata keys backing the `@Squad()` and `@Step()` decorators in `loopzero-di-agent`. Shipped as a patch (additive values on the existing exported `METADATA_KEYS`) to keep `loopzero-di-agent` and the in-progress `loopzero-orm` (prerelease `0.1.0-next.1`) inside their `^0.1.0` peer range — a `minor` (`0.2.0`) would fall outside `^0.1.x` and force both dependents to `1.0.0`.
 
   Also: broke the `container.ts ↔ internal/module-loader.ts` type-only cycle — `loadModule` now depends on a narrow `ModuleRegistrar` interface from the leaf `types.ts` instead of the concrete `Container`. No behavior change; `Container` satisfies it structurally.
 
@@ -137,7 +137,7 @@ decorator.`, with two spaces where the identity belongs and nothing to search fo
 
 ### Added
 
-- Initial release of `@getloopscale/loopzero-di` — lightweight TypeScript dependency injection container.
+- Initial release of `loopzero-di` — lightweight TypeScript dependency injection container.
 - `Container` class with `register()` / `registerModule()` / `resolve()` / `resolveAsync()` / `analyze()` / `dispose()`.
 - 5 decorators: `@Injectable()`, `@Inject(token)`, `@Optional()`, `@Module({...})` — NestJS-compatible API.
 - 4 provider types: `useClass`, `useFactory`, `useValue`, `useExisting`.
@@ -150,7 +150,7 @@ decorator.`, with two spaces where the identity belongs and nothing to search fo
 - Module loading with cycle detection (DFS), export validation at register-time, BFS-style transitive provider import.
 - Typed errors: `TokenNotFoundError`, `CyclicDependencyError`, `AsyncProviderInSyncResolveError`, `ScopeViolationError`, `MissingInjectableError`, `ContainerDisposedError`, `ContainerFrozenError`, `InvalidModuleError`, `InvalidExportError`, `CyclicModuleImportError`, `ReflectMetadataMissingError`.
 - Disposal lifecycle: `dispose()` calls `Symbol.asyncDispose` (preferred) or `dispose()` on each instance in reverse construction order; aggregates errors via `AggregateError`.
-- Foundation for `@getloopscale/loopzero-orm` and `@getloopscale/loopzero-http`. Agent-first integration ships as the separate `@getloopscale/loopzero-di-agent` package, with zero coupling.
+- Foundation for `loopzero-orm` and `loopzero-http`. Agent-first integration ships as the separate `loopzero-di-agent` package, with zero coupling.
 
 ### Bundle / Coverage
 
@@ -160,4 +160,4 @@ decorator.`, with two spaces where the identity belongs and nothing to search fo
 
 ### Polyglot strategy
 
-`@getloopscale/loopzero-di` is **intentionally TS-only**. DI containers are intrinsically language-specific runtime constructs. The polyglot story for the loopzero ecosystem lives in the contract layer — `@getloopscale/loopzero-orm` (schema export to JSON Schema and SQL migrations) and `@getloopscale/loopzero-http` (OpenAPI 3.x emitted from `@Controller` decorators). Python/Go SDKs will be generated from those specs (Supabase/Appwrite pattern), NOT by porting the DI container.
+`loopzero-di` is **intentionally TS-only**. DI containers are intrinsically language-specific runtime constructs. The polyglot story for the loopzero ecosystem lives in the contract layer — `loopzero-orm` (schema export to JSON Schema and SQL migrations) and `loopzero-http` (OpenAPI 3.x emitted from `@Controller` decorators). Python/Go SDKs will be generated from those specs (Supabase/Appwrite pattern), NOT by porting the DI container.
