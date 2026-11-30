@@ -12,10 +12,10 @@
  * method body runs instead of offering semantics it cannot keep.
  */
 
-import { Container, Inject, Injectable, PostConstruct } from "@getloopscale/loopzero-di";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { Container, Inject, Injectable, PostConstruct } from "loopzero-di";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   bindDataSourceToInstance,

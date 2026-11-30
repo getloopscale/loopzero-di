@@ -15,13 +15,13 @@ The dependency-injection ecosystem for the LoopScale platform — a NestJS-flavo
 
 | Package | What it is |
 | --- | --- |
-| `@getloopscale/loopzero-di` | Lightweight TypeScript IoC container (NestJS-compatible: `@Injectable`, `@Inject`, `@Module`, 3 scopes). |
-| `@getloopscale/loopzero-di-agent` | Agent-first DI integration — `@InjectAgent()` + `createAgentProvider()` for a REQUEST-scoped `@getloopscale/loopzero-sdk` Agent per HTTP request. |
-| `@getloopscale/loopzero-orm` | Repository pattern + `@InjectRepository` + `@Transactional` over `drizzle-orm`, on top of `@getloopscale/loopzero-di`. |
+| `loopzero-di` | Lightweight TypeScript IoC container (NestJS-compatible: `@Injectable`, `@Inject`, `@Module`, 3 scopes). |
+| `loopzero-di-agent` | Agent-first DI integration — `@InjectAgent()` + `createAgentProvider()` for a REQUEST-scoped `loopzero-sdk` Agent per HTTP request. |
+| `loopzero-orm` | Repository pattern + `@InjectRepository` + `@Transactional` over `drizzle-orm`, on top of `loopzero-di`. |
 
-## Relationship to `@getloopscale/loopzero-sdk`
+## Relationship to `loopzero-sdk`
 
-`@getloopscale/loopzero-di-agent` consumes `@getloopscale/loopzero-sdk` as a **published npm dependency** (`^1.9.0`), not a workspace link. Decorators are an OPTIONAL DX layer: the SDK itself does not require them.
+`loopzero-di-agent` consumes `loopzero-sdk` as a **published npm dependency** (`^1.9.0`), not a workspace link. Decorators are an OPTIONAL DX layer: the SDK itself does not require them.
 
 ## Develop
 

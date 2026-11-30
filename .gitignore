@@ -6,8 +6,11 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 
-# Kit de manutencao (Squad) instalado em .claude/ — nao versionado
+# Personal tooling, never versioned
 .claude/
 
 # Written and removed by packages/orm/tests/integration/readme-transactions.test.ts
 .readme-generated/
+
+# Agent runtime state written by the di-agent test runs
+.loopzero/

@@ -8,7 +8,7 @@
  * This suite takes the first `typescript` block under `## Transactions` out of README.md, writes it
  * to a module next to this file, and drives the class it defines through a real container and a
  * real Postgres engine (PGlite, in process). Editing the README into something that does not run
- * fails here. The only rewrite applied is the `@getloopscale/loopzero-orm` specifier, pointed at `src/` so the
+ * fails here. The only rewrite applied is the `loopzero-orm` specifier, pointed at `src/` so the
  * example is checked against the code in this checkout rather than the last published build.
  */
 
@@ -16,8 +16,8 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
-import { Container } from "@getloopscale/loopzero-di";
 import { drizzle } from "drizzle-orm/pglite";
+import { Container } from "loopzero-di";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { OrmModule } from "../../src/index.js";
 
@@ -45,7 +45,7 @@ let client: PGlite;
 beforeAll(async () => {
   const srcIndex = pathToFileURL(join(here, "../../src/index.ts")).href;
   const code = extractTransactionsBlock(readFileSync(readmePath, "utf8")).replaceAll(
-    'from "@getloopscale/loopzero-orm"',
+    'from "loopzero-orm"',
     `from ${JSON.stringify(srcIndex)}`,
   );
   mkdirSync(generatedDir, { recursive: true });

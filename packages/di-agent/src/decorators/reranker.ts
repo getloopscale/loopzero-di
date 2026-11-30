@@ -13,9 +13,9 @@ export interface RerankerOptions {
  * Declare a property as the reranking step that reorders what a retriever returned.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function Reranker(options: RerankerOptions): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -28,7 +28,7 @@ export function Reranker(options: RerankerOptions): PropertyDecorator {
 
 /** Every `@Reranker` on a class, keyed by the property it was applied to.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function readRerankerMetadata(
   target: abstract new (...args: never) => unknown,

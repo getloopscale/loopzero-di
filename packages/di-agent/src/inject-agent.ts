@@ -1,4 +1,4 @@
-import { Inject } from "@getloopscale/loopzero-di";
+import { Inject } from "loopzero-di";
 
 import { AGENT_TOKEN } from "./tokens.js";
 

@@ -1,4 +1,4 @@
-import { Container, Scope } from "@getloopscale/loopzero-di";
+import { Container, Scope } from "loopzero-di";
 import { describe, expect, it, vi } from "vitest";
 
 import { AGENT_TOKEN, createAgentBoundary, createAgentProvider } from "../src/index.js";

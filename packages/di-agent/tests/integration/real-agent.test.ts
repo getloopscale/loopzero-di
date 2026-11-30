@@ -1,5 +1,5 @@
 /**
- * Real-LLM integration test. Calls the actual `@getloopscale/loopzero-sdk` `Agent.create()`
+ * Real-LLM integration test. Calls the actual `loopzero-sdk` `Agent.create()`
  * and `Agent.send()` against a real provider, injected via REQUEST scope.
  *
  * Env-gated: skips if `OPENROUTER_API_KEY` is missing. CI without the key
@@ -9,8 +9,8 @@
  * the suite (model-side issue, NOT SDK bug).
  */
 
-import { Container, Injectable, Module } from "@getloopscale/loopzero-di";
-import { Agent, type SDKAgent } from "@getloopscale/loopzero-sdk";
+import { Container, Injectable, Module } from "loopzero-di";
+import { Agent, type SDKAgent } from "loopzero-sdk";
 import { describe, expect, it } from "vitest";
 
 import { createAgentProvider, InjectAgent } from "../../src/index.js";
@@ -104,10 +104,10 @@ describe.skipIf(KEY === undefined || KEY.length === 0)(
       // Agent instances (asserted via referential inequality).
       const [a, b] = await Promise.all([
         container.runInRequest(async () =>
-          container.resolveAsync<SDKAgent>("@getloopscale/loopzero-di-agent:Agent"),
+          container.resolveAsync<SDKAgent>("loopzero-di-agent:Agent"),
         ),
         container.runInRequest(async () =>
-          container.resolveAsync<SDKAgent>("@getloopscale/loopzero-di-agent:Agent"),
+          container.resolveAsync<SDKAgent>("loopzero-di-agent:Agent"),
         ),
       ]);
 

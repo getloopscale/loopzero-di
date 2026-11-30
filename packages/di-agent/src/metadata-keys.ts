@@ -1,5 +1,5 @@
 /**
- * The metadata keys the agent decorators write. Same strings `@getloopscale/loopzero-di` exposes as
+ * The metadata keys the agent decorators write. Same strings `loopzero-di` exposes as
  * `METADATA_KEYS` today, so metadata written by an older install still reads back.
  */
 export const AGENT_METADATA_KEYS = {

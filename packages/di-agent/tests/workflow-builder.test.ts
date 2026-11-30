@@ -5,7 +5,7 @@ import { Step } from "../src/decorators/step.js";
 import { Workflow } from "../src/decorators/workflow.js";
 import { buildWorkflow } from "../src/workflow-builder.js";
 
-describe("buildWorkflow — compiles @Step class into a @getloopscale/loopzero-sdk Workflow", () => {
+describe("buildWorkflow — compiles @Step class into a loopzero-sdk Workflow", () => {
   it("test_buildWorkflow_runs_steps_in_after_order_threading_output", async () => {
     const seen: string[] = [];
     @Workflow({ name: "pipe" })

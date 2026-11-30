@@ -14,9 +14,9 @@ export interface TextSplitterOptions {
  * Declare a property as the step that breaks documents into indexable chunks.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function TextSplitter(options: TextSplitterOptions): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -29,7 +29,7 @@ export function TextSplitter(options: TextSplitterOptions): PropertyDecorator {
 
 /** Every `@TextSplitter` on a class, keyed by the property it was applied to.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function readTextSplitterMetadata(
   target: abstract new (...args: never) => unknown,

@@ -14,9 +14,9 @@ export interface UseSandboxOptions {
  * Declare that a property's work runs inside a sandbox rather than in this process.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/sandbox).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/sandbox).
  */
 export function UseSandbox(options: UseSandboxOptions = {}): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -29,7 +29,7 @@ export function UseSandbox(options: UseSandboxOptions = {}): PropertyDecorator {
 
 /** Every `@UseSandbox` on a class, keyed by the property it was applied to.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/sandbox).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/sandbox).
  */
 export function readSandboxMetadata(
   target: abstract new (...args: never) => unknown,

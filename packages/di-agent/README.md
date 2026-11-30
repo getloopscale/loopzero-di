@@ -1,22 +1,22 @@
-# @getloopscale/loopzero-di-agent
+# loopzero-di-agent
 
-> Agent-first DI integration for `@getloopscale/loopzero-di`.
+> Agent-first DI integration for `loopzero-di`.
 
-Ships a single `@InjectAgent()` decorator and a `createAgentProvider()` factory helper that produces a **REQUEST-scoped** `Agent` instance — so every HTTP request gets an isolated `@getloopscale/loopzero-sdk` Agent automatically.
+Ships a single `@InjectAgent()` decorator and a `createAgentProvider()` factory helper that produces a **REQUEST-scoped** `Agent` instance — so every HTTP request gets an isolated `loopzero-sdk` Agent automatically.
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-di @getloopscale/loopzero-sdk @getloopscale/loopzero-di-agent reflect-metadata
+pnpm add loopzero-di loopzero-sdk loopzero-di-agent reflect-metadata
 ```
 
 ## Quick start
 
 ```typescript
 import "reflect-metadata";
-import { Agent } from "@getloopscale/loopzero-sdk";
-import { Container, Injectable, Module } from "@getloopscale/loopzero-di";
-import { InjectAgent, createAgentProvider } from "@getloopscale/loopzero-di-agent";
+import { Agent } from "loopzero-sdk";
+import { Container, Injectable, Module } from "loopzero-di";
+import { InjectAgent, createAgentProvider } from "loopzero-di-agent";
 
 @Injectable()
 class ChatService {
@@ -56,7 +56,7 @@ await container.runInRequest(async () => {
 The default way to get one agent per request, built from that request's data:
 
 ```ts
-import { createAgentBoundary } from "@getloopscale/loopzero-di-agent";
+import { createAgentBoundary } from "loopzero-di-agent";
 
 const boundary = createAgentBoundary({
   factory: (message: string) => Agent.create({ /* built from the request */ }),
@@ -87,11 +87,11 @@ because an export list that names `@Workflow` reads like a promise that somethin
 | `@Workflow`, `@Step` | `workflow-builder.ts`, inside this package | supported |
 | the other fourteen | nothing, anywhere | deprecated |
 
-No consumer outside this package reads any of them, including `@getloopscale/loopzero-sdk`.
+No consumer outside this package reads any of them, including `loopzero-sdk`.
 
-**The fourteen are `@deprecated`: they record metadata nothing reads, and `@getloopscale/loopzero-sdk` has runtime
-equivalents (`defineTool`, `@getloopscale/loopzero-sdk/cron`, squads, workflows). Nothing is removed.**
-If you are choosing an authoring surface today, `AgentBuilder` in `@getloopscale/loopzero-agents` is the one that
+**The fourteen are `@deprecated`: they record metadata nothing reads, and `loopzero-sdk` has runtime
+equivalents (`defineTool`, `loopzero-sdk/cron`, squads, workflows). Nothing is removed.**
+If you are choosing an authoring surface today, `AgentBuilder` in `loopzero-agents` is the one that
 executes. Reach for these when you want a class to *carry* a declaration that your own code reads
 back through `read*Metadata`, which works exactly as documented.
 
