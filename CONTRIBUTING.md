@@ -1,7 +1,7 @@
 # Contributing
 
-Thanks for looking. This repository holds three packages — `@getloopscale/loopzero-di`,
-`@getloopscale/loopzero-di-agent` and `@getloopscale/loopzero-orm` — in one pnpm workspace.
+Thanks for looking. This repository holds three packages — `loopzero-di`,
+`loopzero-di-agent` and `loopzero-orm` — in one pnpm workspace.
 
 ## Getting set up
 
@@ -24,7 +24,7 @@ pnpm test
 pnpm quality:docs # documentation gates: orphans, README-vs-API drift, coverage
 ```
 
-**Build before typecheck**, however backwards that reads. `@getloopscale/loopzero-di` is a `workspace:*`
+**Build before typecheck**, however backwards that reads. `loopzero-di` is a `workspace:*`
 dependency of the other two packages and resolves through its `exports` map, which points at
 `dist/` — there is no `paths` mapping and no `src` condition to fall back on. With a stale
 `dist/` on disk the wrong order appears to work, which is exactly why it survived here

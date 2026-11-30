@@ -4,8 +4,8 @@
 
 ### Patch Changes
 
-- b2e8d48: The `@getloopscale/loopzero-di` peer range admits 0.3, so a consumer on the release with `requestSeed` can install `@getloopscale/loopzero-orm` without a peer conflict.
-- 12e1f8a: The `@getloopscale/loopzero-di` peer range is now `>=0.2.0 <0.4`, so a release of `@getloopscale/loopzero-di` 0.3.x no longer
+- b2e8d48: The `loopzero-di` peer range admits 0.3, so a consumer on the release with `requestSeed` can install `loopzero-orm` without a peer conflict.
+- 12e1f8a: The `loopzero-di` peer range is now `>=0.2.0 <0.4`, so a release of `loopzero-di` 0.3.x no longer
   strands this package.
 
 ## 0.2.2
@@ -35,19 +35,19 @@
 
 ### Patch Changes
 
-- 302a9eb: O peer range do `@getloopscale/loopzero-di` deixa de prometer versões em que o pacote não funciona.
+- 302a9eb: The `loopzero-di` peer range no longer promises versions in which the package does not work.
 
-  `0.2.0` declarava `^0.1.0 || ^0.2.0`, e nenhuma 0.1.x atende ao que o `src/` usa. Um consumidor
-  que resolvesse para o piso instalava sem `ERESOLVE` e sem aviso de peer, e partia depois — em
-  `0.1.0`, com `TypeError: decorator is not a function` dentro do `reflect-metadata`, longe do range
-  que causou; em `0.1.1`, com `OrmConfigurationError: @Transactional run: no DataSource bound to
+  `0.2.0` declared `^0.1.0 || ^0.2.0`, and no 0.1.x satisfies what `src/` uses. A consumer
+  that resolved to the lower bound installed without `ERESOLVE` and without a peer warning, and broke later: on
+  `0.1.0`, with `TypeError: decorator is not a function` inside `reflect-metadata`, far from the range
+  that caused it; on `0.1.1`, with `OrmConfigurationError: @Transactional run: no DataSource bound to
 instance`.
 
-  Medido versão a versão rodando a suíte contra cada piso, não deduzido da presença de um símbolo:
-  `0.1.0` não exporta `PostConstruct`, `0.1.1` exporta mas o `@Transactional` gerido pelo container
-  ainda quebra, `0.2.0` passa. O range passa a ser `^0.2.0` (getloopscale/loopzero-di#44).
+  Measured version by version by running the suite against each lower bound, not inferred from the presence of a symbol:
+  `0.1.0` does not export `PostConstruct`, `0.1.1` exports it but the container-managed `@Transactional`
+  still breaks, `0.2.0` passes. The range is now `^0.2.0` (getloopscale/loopzero-di#44).
 
-All notable changes to `@getloopscale/loopzero-orm` are documented in this file.
+All notable changes to `loopzero-orm` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -64,13 +64,13 @@ promise` only after the method had started: the method kept running outside any 
   default. A transaction on one synchronous connection cannot stay open across an `await`, so the
   decorator now says so instead. Asynchronous drivers, libSQL and D1 included, are unaffected (#76)
 
-- The declared peer range on `@getloopscale/loopzero-di` no longer promises versions this package does not work
+- The declared peer range on `loopzero-di` no longer promises versions this package does not work
   with. It read `^0.1.0 || ^0.2.0`, but no `0.1.x` release supports a container-managed
   `@Transactional` class. `0.1.0` does not export `PostConstruct` at all, so defining the class
   threw `TypeError: decorator is not a function`; `0.1.1` exports it, but the container never
   calls it, so the hook that binds the DataSource silently never ran and the first transactional
   method raised `OrmConfigurationError: no DataSource bound to instance`. The container only began
-  invoking the hook in `@getloopscale/loopzero-di@0.2.0`. Both installs resolved without a peer warning. The
+  invoking the hook in `loopzero-di@0.2.0`. Both installs resolved without a peer warning. The
   range is now `^0.2.0`, which is the whole of what actually works (#44)
 
 ## [0.2.0] - 2026-08-21
@@ -78,7 +78,7 @@ promise` only after the method had started: the method kept running outside any 
 ### Added
 
 - Every published export now carries documentation an editor can show. Measured on the emitted
-  declarations: the package went from 3/20 to 20/20, and `@getloopscale/loopzero-orm/schema-export` — the
+  declarations: the package went from 3/20 to 20/20, and `loopzero-orm/schema-export` — the
   polyglot surface a Python or Go consumer reaches first — from 0/4 to 4/4. The four error
   classes now say which fault each one reports, so a `catch` can be written against the right
   one rather than against `OrmError`. (#24)
@@ -88,7 +88,7 @@ promise` only after the method had started: the method kept running outside any 
 
 ### Changed
 
-- The peer range on `@getloopscale/loopzero-di` accepts `^0.2.0` alongside `^0.1.0`. `@getloopscale/loopzero-di` ships
+- The peer range on `loopzero-di` accepts `^0.2.0` alongside `^0.1.0`. `loopzero-di` ships
   breaking disposal fixes as `0.2.0`, outside the old range. `OrmModule.forRoot` registers its
   DataSource with `useValue`, which is the provider kind whose disposal changed — but the
   DataSource is a plain object with no `dispose`, no `Symbol.asyncDispose` and no
@@ -106,7 +106,7 @@ promise` only after the method had started: the method kept running outside any 
 
 ### Added
 
-- **`createRepository(db, table)` non-DI factory.** Plain CRUD needs no `@getloopscale/loopzero-di`, decorators, or `reflect-metadata` (only `@Transactional` requires a bound DataSource). Works with any drizzle `db`, including better-sqlite3 (awaitable builders). First stable release (drops the `-next` prerelease tag).
+- **`createRepository(db, table)` non-DI factory.** Plain CRUD needs no `loopzero-di`, decorators, or `reflect-metadata` (only `@Transactional` requires a bound DataSource). Works with any drizzle `db`, including better-sqlite3 (awaitable builders). First stable release (drops the `-next` prerelease tag).
 
 ## [0.1.0-next.1] - 2026-06-01
 
@@ -114,12 +114,12 @@ promise` only after the method had started: the method kept running outside any 
 
 - Python SQLAlchemy polyglot smoke test — exported JSON Schema 7 loads into SQLAlchemy `MetaData` + `create_all` succeeds against in-memory SQLite. Proves the polyglot story works end-to-end across language boundaries. The smoke test gracefully skips when Python 3.10+ or `sqlalchemy` is unavailable.
 - `tests/integration/scripts/load_schema.py` — reference Python harness for consumers that want to load orm-emitted schemas into their own SQLAlchemy models.
-- Package scaffold for `@getloopscale/loopzero-orm`: tsup build, vitest setup, tsconfig with `experimentalDecorators` + `emitDecoratorMetadata`.
+- Package scaffold for `loopzero-orm`: tsup build, vitest setup, tsconfig with `experimentalDecorators` + `emitDecoratorMetadata`.
 - `Repository<T>` class with 6 minimum methods (`findById`, `findMany`, `insert`, `update`, `delete`, `query`) over `drizzle-orm`. Throws `OrmConfigurationError` at construction when the entity has no primary key, and `findById`/`update`/`delete` validate `id` is non-null, non-empty, string-or-number to prevent data-loss from `DELETE WHERE id IS NULL`.
 - `getRepositoryToken(entity, dataSourceName?)` token generator. Mirrors NestJS TypeORM convention (`REPO:${entityName}` / `REPO:${dataSourceName}:${entityName}`).
-- `@InjectRepository(entity, dataSourceName?)` parameter decorator wrapping `@Inject` from `@getloopscale/loopzero-di`.
+- `@InjectRepository(entity, dataSourceName?)` parameter decorator wrapping `@Inject` from `loopzero-di`.
 - `OrmModule.forRoot(opts)` / `OrmModule.forFeature(entities, dataSourceName?)` provider builders. `forFeature` throws `OrmConfigurationError` with actionable message if `forRoot` was not called for the dataSource first.
 - `withAgentContext({ agentId, runId, conversationId }, fn)` AsyncLocalStorage helper. Repository `insert`/`update` auto-fill matching columns when context is present and column exists on the table.
 - `@Transactional()` method decorator wraps `db.transaction(...)` with rollback-on-throw. Tx propagated via `withTxContext` AsyncLocalStorage so injected Repositories transparently use the tx scope. Throws `OrmConfigurationError` with actionable message when the host class is not DI-managed (no DataSource bound).
-- `exportSchemas(schema)` / `exportSchema(table)` (from `@getloopscale/loopzero-orm/schema-export`): emit JSON Schema 7 from Drizzle tables. 12 column types mapped (text, varchar, integer, bigint, real, numeric, boolean, json, uuid, blob, timestamp, enum). Unknown column types throw `OrmSchemaExportError` with actionable message — no silent fallback.
+- `exportSchemas(schema)` / `exportSchema(table)` (from `loopzero-orm/schema-export`): emit JSON Schema 7 from Drizzle tables. 12 column types mapped (text, varchar, integer, bigint, real, numeric, boolean, json, uuid, blob, timestamp, enum). Unknown column types throw `OrmSchemaExportError` with actionable message — no silent fallback.
 - `OrmError`, `OrmConfigurationError`, `OrmValidationError`, `OrmSchemaExportError` typed error hierarchy.

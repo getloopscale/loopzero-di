@@ -22,7 +22,7 @@ export interface CronMetadata extends CronOptions {
  * routines as it has methods. It used to keep a single object per class, which meant a
  * second `@Cron` on the same class silently discarded the first (#6).
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/cron).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/cron).
  */
 export function Cron(options: CronOptions): MethodDecorator {
   return (target: object, propertyKey: string | symbol, _descriptor: PropertyDescriptor) => {
@@ -35,7 +35,7 @@ export function Cron(options: CronOptions): MethodDecorator {
 
 /** Read `@Cron()` metadata off a class constructor, keyed by method (insertion-ordered).
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/cron).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/cron).
  */
 export function readCronMetadata(
   target: abstract new (...args: never) => unknown,

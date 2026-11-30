@@ -139,7 +139,7 @@ jobs:
           # points NPM_CONFIG_USERCONFIG at it, then exports NODE_AUTH_TOKEN only if the caller
           # supplied one — which, under OIDC, nobody does. The job would publish with a config
           # declaring a credential that does not exist. registry.npmjs.org is already the default,
-          # and `publishConfig.access: public` in each manifest already covers the scope, so the
+          # and the packages carry no npm scope, so they publish as public anyway; the
           # line bought nothing and left one more thing to go wrong on the first OIDC publish.
 
       # THE STEP WITHOUT WHICH THE OIDC CONFIGURATION IS CORRECT AND USELESS. `setup-node` ships

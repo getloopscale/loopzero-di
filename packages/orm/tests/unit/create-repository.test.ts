@@ -10,7 +10,7 @@ import { drizzle } from "drizzle-orm/better-sqlite3";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 // Import from repository.js (NOT the index barrel) so this non-DI test does not
-// transitively load module.ts → @getloopscale/loopzero-di (which must be built separately).
+// transitively load module.ts → loopzero-di (which must be built separately).
 // createRepository's whole point is that no DI is required.
 import { createRepository, Repository } from "../../src/repository.js";
 

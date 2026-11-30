@@ -11,5 +11,5 @@ export default defineConfig({
   outDir: "dist",
   target: "node22",
   platform: "node",
-  external: ["@getloopscale/loopzero-di", "@getloopscale/loopzero-sdk", "reflect-metadata"],
+  external: ["loopzero-di", "loopzero-sdk", "reflect-metadata"],
 });

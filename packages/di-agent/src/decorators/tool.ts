@@ -13,9 +13,9 @@ export interface ToolOptions {
  * Declare a property as a tool an agent may call.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (defineTool).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (defineTool).
  */
 export function Tool(options: ToolOptions): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -29,7 +29,7 @@ export function Tool(options: ToolOptions): PropertyDecorator {
 /** Every `@Tool` on a class, keyed by the property it was applied to. Empty map when there are
  *  none — a class with no tools is ordinary, not an error.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (defineTool).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (defineTool).
  */
 export function readToolMetadata(
   target: abstract new (...args: never) => unknown,

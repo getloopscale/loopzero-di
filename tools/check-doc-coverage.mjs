@@ -16,7 +16,7 @@
 // EVERY PUBLISHED ENTRY, FROM THE MANIFEST. The entry list comes from `exports`, never from a walk
 // of `dist/` — see the header of lib/published-entries.mjs for the two times reading the disk lost
 // an entry here. One of this repository's four published entries is a subpath,
-// `@getloopscale/loopzero-orm/schema-export`, and it is the polyglot surface: a Python or Go consumer generating
+// `loopzero-orm/schema-export`, and it is the polyglot surface: a Python or Go consumer generating
 // models from the emitted JSON Schema reaches it before anything else.
 //
 // BOTH MODULE FORMATS. These packages publish dual ESM + CJS, so a consumer on `require` reads a
@@ -26,7 +26,7 @@
 // per-format banner or a reordered declaration is a gate someone silences with an exception.
 //
 // A DOCBLOCK WHOSE FIRST LINE BEGINS WITH `@` IS PARSED AS A TAG, and the whole block becomes that
-// tag's value: `/** @getloopscale/loopzero-orm — ... */` yields no documentation at all and invents a tag named
+// tag's value: `/** loopzero-orm — ... */` yields no documentation at all and invents a tag named
 // `loopzero`. The comment is plainly visible in the `.d.ts` and reaches no reader. That shape is
 // reported separately, because "you wrote documentation and got none" needs a different sentence
 // than "you wrote none".
@@ -283,7 +283,7 @@ if (swallowedRows.length > 0) {
       console.error(`      ${row.name}: ${item.name} (parsed as @${item.tag})`);
   }
   console.error(
-    "  Start the block with prose; a specifier like `@getloopscale/loopzero-orm` on the first line is",
+    "  Start the block with prose; a specifier like `loopzero-orm` on the first line is",
   );
   console.error("  read as a tag name and the text reaches no reader.");
 }

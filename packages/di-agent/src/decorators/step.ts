@@ -5,7 +5,7 @@ import { AGENT_METADATA_KEYS } from "../metadata-keys.js";
 /**
  * Metadata captured by the `@Step()` method decorator. Declares one step of a
  * decorator-driven workflow and its single upstream dependency. Compiled into
- * a `@getloopscale/loopzero-sdk` `Workflow` by `buildWorkflow` (decorator mandate — every
+ * a `loopzero-sdk` `Workflow` by `buildWorkflow` (decorator mandate — every
  * agentic capability ships a decorator alongside the factory/builder).
  */
 export interface StepMetadata {

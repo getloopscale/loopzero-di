@@ -26,9 +26,9 @@ const DEFAULTS: Required<Omit<AutoSummarizeOptions, "model">> = {
  * than having to know them.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function AutoSummarize(options: AutoSummarizeOptions = {}): ClassDecorator {
   return (target) => {
@@ -42,7 +42,7 @@ export function AutoSummarize(options: AutoSummarizeOptions = {}): ClassDecorato
  *  Class decorators are singular by nature, so this returns one object or `undefined` — unlike the
  *  property and method decorators, which accumulate into a map.
  *
- * @deprecated Records metadata nothing reads. @getloopscale/loopzero-sdk has no equivalent to point to.
+ * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */
 export function readAutoSummarizeMetadata(
   target: DecoratedClass,

@@ -65,7 +65,7 @@ jobs:
       - name: Biome (lint + format)
         run: pnpm check
 
-      # BUILD BEFORE TYPECHECK AND TEST, not after. `@getloopscale/loopzero-di` is a `workspace:*`
+      # BUILD BEFORE TYPECHECK AND TEST, not after. `loopzero-di` is a `workspace:*`
       # dependency of both di-agent and orm, and it resolves through its `exports` map, which
       # points at `dist/`. On a developer machine a stale `dist/` hides this; on a fresh clone
       # typecheck fails outright. CONTRIBUTING.md lists the four gates as check, typecheck,
@@ -122,7 +122,7 @@ jobs:
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
-      # `@getloopscale/loopzero-di` is a `workspace:*` dependency of di-agent and orm and resolves through its
+      # `loopzero-di` is a `workspace:*` dependency of di-agent and orm and resolves through its
       # `exports` map, which points at `dist/`. Without this the coverage run fails to resolve the
       # entry and the scan completes with no coverage at all — measured on loopzero-sdk.
       build-command: pnpm build

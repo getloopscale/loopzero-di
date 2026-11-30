@@ -189,7 +189,7 @@ export class Repository<T extends Table> {
 /**
  * Non-DI factory for {@link Repository}. The `Repository` constructor is
  * already DI-free (`new Repository(db, table)`); this factory makes the non-DI
- * path explicit and discoverable, so consumers do NOT need `@getloopscale/loopzero-di`,
+ * path explicit and discoverable, so consumers do NOT need `loopzero-di`,
  * decorators, or `reflect-metadata` for plain CRUD — only `@Transactional`
  * requires a bound DataSource. Works with any drizzle `db` (incl. better-sqlite3,
  * whose query builders are awaitable).

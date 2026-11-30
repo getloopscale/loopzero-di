@@ -7,9 +7,9 @@ package; there are no maintenance branches for older releases.
 
 | Package | Supported |
 | --- | --- |
-| `@getloopscale/loopzero-di` | latest release |
-| `@getloopscale/loopzero-di-agent` | latest release |
-| `@getloopscale/loopzero-orm` | latest release |
+| `loopzero-di` | latest release |
+| `loopzero-di-agent` | latest release |
+| `loopzero-orm` | latest release |
 
 ## Reporting a vulnerability
 

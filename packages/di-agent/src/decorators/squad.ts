@@ -5,7 +5,7 @@ import { AGENT_METADATA_KEYS } from "../metadata-keys.js";
 /**
  * Metadata captured by the `@Squad()` property decorator. Declares a sequential
  * agent team by referencing the agent property names that compose it. Mirrors
- * the `@getloopscale/loopzero-sdk` `createSquad` factory (decorator mandate — every agentic
+ * the `loopzero-sdk` `createSquad` factory (decorator mandate — every agentic
  * capability ships a decorator alongside the factory).
  */
 export interface SquadMetadata {
@@ -22,7 +22,7 @@ export interface SquadMetadata {
  * container / agent provider materializes it into a `createSquad(...)` at wiring
  * time.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (Squad).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (Squad).
  */
 export function Squad(metadata: SquadMetadata): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {
@@ -35,7 +35,7 @@ export function Squad(metadata: SquadMetadata): PropertyDecorator {
 
 /** Read `@Squad()` metadata off a class constructor.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (Squad).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (Squad).
  */
 export function readSquadMetadata(
   target: abstract new (...args: never) => unknown,

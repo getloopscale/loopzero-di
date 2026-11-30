@@ -1,4 +1,4 @@
-import { Container } from "@getloopscale/loopzero-di";
+import { Container } from "loopzero-di";
 
 import { createAgentProvider } from "./agent-provider.js";
 import { AGENT_TOKEN } from "./tokens.js";

@@ -18,9 +18,9 @@ export interface EvalOptions {
  * an export nobody can import under its own name is worse than a longer one.
  *
  * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `@getloopscale/loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/eval).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/eval).
  */
 export function EvalDecorator(options: EvalOptions = {}): ClassDecorator {
   return (target) => {
@@ -33,7 +33,7 @@ export function EvalDecorator(options: EvalOptions = {}): ClassDecorator {
  *  Class decorators are singular by nature, so this returns one object or `undefined` — unlike the
  *  property and method decorators, which accumulate into a map.
  *
- * @deprecated Records metadata nothing reads. Use the @getloopscale/loopzero-sdk equivalent (@getloopscale/loopzero-sdk/eval).
+ * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/eval).
  */
 export function readEvalDecoratorMetadata(target: DecoratedClass): EvalOptions | undefined {
   return Reflect.getMetadata(AGENT_METADATA_KEYS.EVAL, target) as EvalOptions | undefined;
