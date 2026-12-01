@@ -1,15 +1,35 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/loopzero-logo-on-dark.svg">
-    <img src="./assets/loopzero-logo-on-light.svg" alt="LoopZero" height="40">
-  </picture>
+  <img src="./assets/loopzero-di-header.png" alt="LoopZero DI, dependency injection for agent apps. 3 packages: di, di-agent and orm." width="100%">
 </p>
 
-# loopzero-di
+<h1 align="center">Dependency injection for agent apps.</h1>
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+<p align="center">
+  A NestJS-flavoured IoC container, agent-aware DI and a DI-driven ORM, in three packages.<br>
+  They came out of <code>loopzero-sdk</code> on 2026-06-18, so the SDK stays an agent runtime and these evolve on their own cadence.
+</p>
 
-The dependency-injection ecosystem for the LoopScale platform — a NestJS-flavoured IoC container, agent-aware DI, and a DI-driven ORM. Split out of `loopzero-sdk` on 2026-06-18 so the SDK stays a cohesive Agent-AI **Harness** while these DI/IoC concerns evolve on their own cadence.
+<p align="center">
+  <a href="#packages"><strong>Packages</strong></a> ·
+  <a href="#relationship-to-loopzero-sdk"><strong>Relationship to the SDK</strong></a> ·
+  <a href="#develop"><strong>Develop</strong></a> ·
+  <a href="#contributing"><strong>Contributing</strong></a>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-C4E34F?style=flat-square&labelColor=111415"></a>
+  <a href="https://www.npmjs.com/package/loopzero-di"><img alt="npm" src="https://img.shields.io/npm/v/loopzero-di?style=flat-square&label=loopzero-di&color=C4E34F&labelColor=111415"></a>
+  <a href="https://github.com/getloopscale/loopzero#status"><img alt="Status" src="https://img.shields.io/badge/status-beta-C4E34F?style=flat-square&labelColor=111415"></a>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>3</strong><br>packages</td>
+    <td align="center"><strong>di</strong><br>IoC container</td>
+    <td align="center"><strong>di-agent</strong><br>agent-aware DI</td>
+    <td align="center"><strong>orm</strong><br>DI-driven ORM</td>
+  </tr>
+</table>
 
 ## Packages
 
