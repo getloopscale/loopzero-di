@@ -34,7 +34,8 @@
  */
 
 import type { Dirent } from "node:fs";
-import { readdir, readFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -62,9 +63,8 @@ const WORD_ALLOWLIST = new Set(["façade", "façades", "naïve", "café", "résu
 
 /**
  * Every CHANGELOG, root or per package. Entries for a RELEASED version are immutable: translating
- * one would rewrite a record of what shipped, which is the discipline this gate exists to serve
- * rather than to override. New entries are written in English; the gate cannot tell a released
- * entry from a fresh one, so the file is exempt and the rule carries it.
+ * one would rewrite a record of what shipped. So a changelog is scanned only in its `[Unreleased]`
+ * section, where every new entry is written (`unreleasedOnly`).
  */
 const isChangelog = (rel: string): boolean =>
   rel === "CHANGELOG.md" || rel.endsWith("/CHANGELOG.md");
@@ -380,12 +380,28 @@ function scanFilename(rel: string): Offender | undefined {
   return { file: rel, line: 0, tier: "lexicon", words: [...new Set(hits)], text: base };
 }
 
+/**
+ * The `[Unreleased]` section of a changelog, with every other line blanked so line numbers still
+ * point into the real file.
+ */
+function unreleasedOnly(text: string): string {
+  let inUnreleased = false;
+  return text
+    .split("\n")
+    .map((line) => {
+      if (line.startsWith("## ")) inUnreleased = /^## \[Unreleased\]/i.test(line);
+      return inUnreleased ? line : "";
+    })
+    .join("\n");
+}
+
 async function scanFile(file: string): Promise<Offender[]> {
   const rel = relative(REPO_ROOT, file).split(sep).join("/");
-  if (FILE_ALLOWLIST.has(rel) || isChangelog(rel)) return [];
+  if (FILE_ALLOWLIST.has(rel)) return [];
 
   const named = scanFilename(rel);
-  const inside = scanText(rel, await readFile(file, "utf8"));
+  const text = await readFile(file, "utf8");
+  const inside = scanText(rel, isChangelog(rel) ? unreleasedOnly(text) : text);
   return named === undefined ? inside : [named, ...inside];
 }
 
@@ -411,4 +427,34 @@ describe("codebase is English-only (no PT-BR)", () => {
     },
     SWEEP_TIMEOUT_MS,
   );
+});
+
+// getloopscale/loopzero#12: CHANGELOG.md files were exempt from the sweep, so Portuguese written
+// into a new entry shipped in five repositories. Released entries stay as they shipped; the
+// `[Unreleased]` section, where every new entry is written, is scanned.
+describe("CHANGELOG entries", () => {
+  async function scanChangelog(text: string): Promise<Offender[]> {
+    const dir = await mkdtemp(join(tmpdir(), "no-ptbr-changelog-"));
+    try {
+      const file = join(dir, "CHANGELOG.md");
+      await writeFile(file, text);
+      return await scanFile(file);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }
+
+  it("flags Portuguese in the Unreleased section", async () => {
+    const offenders = await scanChangelog(
+      "# Changelog\n\n## [Unreleased]\n\n### Fixed\n\n- Correção do erro quando não há sessão.\n\n## [0.1.0] - 2026-11-01\n\n- First release.\n",
+    );
+    expect(offenders.map((o) => o.line)).toEqual([7]);
+  });
+
+  it("leaves a released section as it shipped", async () => {
+    const offenders = await scanChangelog(
+      "# Changelog\n\n## [Unreleased]\n\n## [0.1.0] - 2026-11-01\n\n- Correção do erro quando não há sessão.\n",
+    );
+    expect(offenders).toEqual([]);
+  });
 });
