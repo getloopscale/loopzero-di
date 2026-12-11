@@ -39,8 +39,7 @@ jobs:
     steps:
       # Actions are pinned by commit SHA, not by tag. A tag is mutable: whoever controls the
       # action repository can repoint `v7` at different code, and it would run here with the
-      # permissions of this workflow. This is the convention secret-scan.yml already follows;
-      # release.yml still uses floating tags and should be moved to match.
+      # permissions of this workflow. This is the convention secret-scan.yml already follows.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Nothing here pushes. Leaving the token in .git/config would let any later step,
@@ -131,8 +130,8 @@ jobs:
   # The channel this repository declares and the state changesets is actually in must agree.
   # `changeset pre exit`, a bad merge, or a conflict resolved the wrong way removes
   # `.changeset/pre.json`; nothing errors; the next release publishes a stable version and moves
-  # the `latest` dist-tag for every consumer, reporting success. This is the pull-request half of
-  # the gate — `release.yml` carries the other half, for the path that never passed through here.
+  # the `latest` dist-tag for every consumer, reporting success. Every commit that reaches `main`
+  # ran this on `develop` first, and release.yml refuses a commit whose develop run did not pass.
   release-channel:
     name: release channel
     runs-on: ubuntu-latest

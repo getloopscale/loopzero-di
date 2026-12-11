@@ -84,13 +84,20 @@ comment saying why on the same line.
 ## Releasing
 
 Releases go through [changesets](https://github.com/changesets/changesets). Add
-one with `pnpm changeset` when your change should ship. The release workflow runs
-on a push to `main` and publishes with npm provenance.
+one with `pnpm changeset` when your change should ship. A maintainer cuts the
+versions on `workspace` with `pnpm version-packages` and promotes that commit.
 
-Publishing authenticates through npm Trusted Publishing, and the trust names
+The gate runs on the push to `develop`. When `main` is fast-forwarded to that
+commit, `release.yml` calls the shared `stage-release.yml`, which checks that
+`ci`, `dep-check`, `secret-scan` and `workflow-lint` passed on the same commit on
+`develop`, builds, and runs `npm stage publish` with provenance for each package
+whose version is not on npm yet. A staged version is not installable until the
+owner approves it with `npm stage approve` and a security key.
+
+Staging authenticates through npm Trusted Publishing, and the trust names
 `.github/workflows/release.yml` by path. Renaming or moving that file breaks
-publishing for all three packages until the connection is updated on npmjs.com —
-there is no token to fall back on.
+the release for all three packages until the connection is updated on npmjs.com.
+There is no token to fall back on.
 
 ## Reporting a bug
 
