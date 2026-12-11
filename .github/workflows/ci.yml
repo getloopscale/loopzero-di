@@ -14,12 +14,12 @@ name: CI
 # same job twice on the same SHA.
 on:
   push:
-    branches: [main, develop]
+    branches: [develop]
   pull_request:
     branches: [main, develop]
 
 # Supersede in-flight runs, never on a protected branch: those runs are the record of what
-# `main` and `develop` actually passed, and Release keys off main's state.
+# `develop` actually passed, and release.yml ships a commit only if its develop run passed.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
