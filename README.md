@@ -57,7 +57,7 @@ pnpm test
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) — it covers the `workspace → develop → main` promotion
 flow, the four commands that gate a change, and the test-first requirement. For a security
-problem, follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
+problem, follow the [security policy](https://github.com/getloopscale/loopzero-di/security/policy) rather than opening a public issue.
 
 Repository-level changes are recorded in [CHANGELOG.md](CHANGELOG.md); each package keeps its
 own alongside its source.

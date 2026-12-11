@@ -96,4 +96,4 @@ there is no token to fall back on.
 
 Open an issue with the version you tested, what you expected, what happened, and
 the smallest reproduction you can manage. If it is a security problem, follow
-[SECURITY.md](SECURITY.md) instead and do not open a public issue.
+the [security policy](https://github.com/getloopscale/loopzero-di/security/policy) instead and do not open a public issue.
