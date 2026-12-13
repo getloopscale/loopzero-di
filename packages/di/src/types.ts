@@ -40,10 +40,7 @@ export type Scope = (typeof Scope)[keyof typeof Scope];
  * Exactly one of `useClass | useFactory | useValue | useExisting` MUST be set.
  */
 export type Provider<T = unknown> =
-  | ClassProvider<T>
-  | FactoryProvider<T>
-  | ValueProvider<T>
-  | ExistingProvider<T>;
+  ClassProvider<T> | FactoryProvider<T> | ValueProvider<T> | ExistingProvider<T>;
 
 /**
  * Bind a token to a class the container constructs, resolving its constructor parameters.

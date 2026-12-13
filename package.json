@@ -25,7 +25,7 @@
     "quality:docs": "pnpm quality:doc-orphans && pnpm quality:doc-api && pnpm quality:doc-coverage"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.0",
+    "@biomejs/biome": "^2.6.11",
     "@changesets/cli": "^2.31.0",
     "@types/node": "^22.10.0",
     "typescript": "^5.8.0"
