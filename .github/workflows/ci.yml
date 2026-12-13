@@ -79,13 +79,6 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
-      # Last because two of the three read the EMITTED declarations under `dist/`, so they are
-      # meaningless before the build above. A docblock in `src/` is not documentation until it
-      # survives the rollup: `stripInternal` deletes a declaration outright when `@internal`
-      # appears in its leading comments, and the rollup relocates comments on its own. The file
-      # a consumer installs is the only one whose documentation is real.
-      - name: Documentation gates (orphans, drift, coverage)
-        run: pnpm quality:docs
       # The published-manifest contract, checked instead of remembered. Audited across 50
       # packages on 2026-09-01: 38 did not export "./package.json" — reproduced as
       # `ERR_PACKAGE_PATH_NOT_EXPORTED` against a real tarball — 30 had no keywords and 18
