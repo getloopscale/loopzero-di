@@ -6,7 +6,7 @@ Thanks for looking. This repository holds three packages — `loopzero-di`,
 ## Getting set up
 
 ```bash
-nvm use                                              # Node 22.12+
+nvm use                                              # Node 22.19+
 corepack enable && corepack prepare pnpm@9.15.0 --activate
 pnpm install
 pnpm build
