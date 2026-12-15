@@ -58,7 +58,7 @@
   "devDependencies": {
     "@swc/core": "^1.15.40",
     "loopzero-di": "workspace:*",
-    "loopzero-sdk": "^0.1.0",
+    "loopzero-sdk": "^0.7.0",
     "reflect-metadata": "^0.2.0",
     "tsup": "^8.5.0",
     "typedoc": "^0.28.19",

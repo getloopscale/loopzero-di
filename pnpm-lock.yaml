@@ -57,8 +57,8 @@ importers:
         specifier: workspace:*
         version: link:../di
       loopzero-sdk:
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.7.0
+        version: 0.7.0
       reflect-metadata:
         specifier: ^0.2.0
         version: 0.2.2
@@ -1904,8 +1904,8 @@ packages:
   lodash.startcase@4.4.0:
     resolution: {integrity: sha512-+WKqsK294HMSc2jEbNgpHpd0JfIBhp7rEV4aqXWqFr6AlXov+SlcgB1Fv01y2kGe3Gc8nMW7VA0SrGuSkRfIEg==}
 
-  loopzero-sdk@0.1.0:
-    resolution: {integrity: sha512-4edWalUefdGZsWdYVhJ7MshyczULK80c0XmWCPqnzCrnpobGZKB/v5n+uV2WCfWsoe/lXMXK/R/HWpA+2vPh/Q==}
+  loopzero-sdk@0.7.0:
+    resolution: {integrity: sha512-fD5AalXJY8o1LW9XLRzEq4nvjGasofYt2bdV405kc6+4KXLi0cTk0T/YcYRzlQJfydxQo7N4GOzQNlsaJYAjzQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@lancedb/lancedb': ^0.30.0
@@ -1922,7 +1922,7 @@ packages:
       onnxruntime-node: '>=1.17.0'
       proper-lockfile: ^4.1.2
       sqlite-vec: ^0.1.0
-      ws: '>=8.0.0'
+      ws: '>=8.23.0'
     peerDependenciesMeta:
       '@lancedb/lancedb':
         optional: true
@@ -4216,7 +4216,7 @@ snapshots:
 
   lodash.startcase@4.4.0: {}
 
-  loopzero-sdk@0.1.0:
+  loopzero-sdk@0.7.0:
     dependencies:
       croner: 9.1.0
       jsonrepair: 3.15.0
