@@ -90,11 +90,11 @@ versions on `workspace` with `pnpm version-packages` and promotes that commit.
 The gate runs on the push to `develop`. When `main` is fast-forwarded to that
 commit, `release.yml` calls the shared `stage-release.yml`, which checks that
 `ci`, `dep-check`, `secret-scan` and `workflow-lint` passed on the same commit on
-`develop`, builds, and runs `npm stage publish` with provenance for each package
-whose version is not on npm yet. A staged version is not installable until the
-owner approves it with `npm stage approve` and a security key.
+`develop`, builds, and runs `npm publish` with provenance for each package
+whose version is not on npm yet. No step waits for a person, and
+only `main` can deploy to the `npm` environment the trusted publishers require.
 
-Staging authenticates through npm Trusted Publishing, and the trust names
+Publishing authenticates through npm Trusted Publishing, and the trust names
 `.github/workflows/release.yml` by path. Renaming or moving that file breaks
 the release for all three packages until the connection is updated on npmjs.com.
 There is no token to fall back on.
