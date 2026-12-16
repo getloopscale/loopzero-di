@@ -10,7 +10,9 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  splitting: false,
+  // Both entries import errors.ts. Without splitting each bundle gets its own copy of the error
+  // classes, and an error thrown by one entry fails instanceof against the other's exports.
+  splitting: true,
   outDir: "dist",
   target: "node22",
   platform: "node",

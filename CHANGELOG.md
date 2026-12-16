@@ -157,3 +157,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `loopzero-orm`: `Repository` refuses a table with a composite primary key, declared with `primaryKey({ columns })`, instead of addressing its rows by the `id` column alone, and points refused tables to Drizzle (#6).
 - `loopzero-di`: a `useExisting` alias resolves its target on every call, so it follows the target's scope and reaches an async target through `resolveAsync()` (#4).
 - `loopzero-di`: a singleton that depends on a `Scope.REQUEST` provider is cached per request instead of keeping an instance an earlier request disposed (#10).
+- `loopzero-orm`: an error thrown by `loopzero-orm/schema-export` passes `instanceof` against the error classes `loopzero-orm` exports, because the two entry points now share one copy of them (#8).
