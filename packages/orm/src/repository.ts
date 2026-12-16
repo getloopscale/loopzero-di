@@ -19,9 +19,46 @@ function resolveTableName(table: unknown): string {
   return inner?.name ?? "<unknown>";
 }
 
+/**
+ * The columns of a primary key declared on the table (`primaryKey({ columns })` in the table's
+ * extra config), by property name, or undefined when the table declares none.
+ */
+function tablePrimaryKeyColumns(
+  table: Table,
+  columns: Record<string, Column>,
+): string[] | undefined {
+  const t = table as unknown as Record<symbol, unknown>;
+  const builder = t[Symbol.for("drizzle:ExtraConfigBuilder")];
+  if (typeof builder !== "function") return undefined;
+  const built = (builder as (c: unknown) => unknown)(t[Symbol.for("drizzle:ExtraConfigColumns")]);
+  const entries = Array.isArray(built) ? built : Object.values((built ?? {}) as object);
+  for (const entry of entries) {
+    const name = (entry as { constructor?: { name?: string } })?.constructor?.name ?? "";
+    const pkColumns = (entry as { columns?: unknown }).columns;
+    if (!name.includes("PrimaryKey") || !Array.isArray(pkColumns)) continue;
+    return pkColumns.map((col) => {
+      const found = Object.entries(columns).find(([, c]) => c === col);
+      return found ? found[0] : String((col as DrizzleColumnMeta).name);
+    });
+  }
+  return undefined;
+}
+
+const DRIZZLE_HINT = "Query it with Drizzle directly, for example db.select().from(table).";
+
 function detectPrimaryKey(table: Table): { name: string; column: Column } {
   const columns = getTableColumns(table) as Record<string, Column>;
   const tableName = resolveTableName(table);
+  const declared = tablePrimaryKeyColumns(table, columns);
+  if (declared !== undefined && declared.length > 1) {
+    throw new OrmConfigurationError(
+      `Entity "${tableName}" has a composite primary key (${declared.join(", ")}). Repository addresses rows by one column, so it refuses this table. ${DRIZZLE_HINT}`,
+    );
+  }
+  if (declared?.length === 1) {
+    const name = declared[0] as string;
+    return { name, column: columns[name] as Column };
+  }
   for (const [colName, col] of Object.entries(columns)) {
     const meta = col as unknown as DrizzleColumnMeta;
     if (meta.primary === true || meta.isPrimaryKey === true || meta.primaryKey === true) {
@@ -32,7 +69,7 @@ function detectPrimaryKey(table: Table): { name: string; column: Column } {
     return { name: "id", column: columns.id as Column };
   }
   throw new OrmConfigurationError(
-    `Entity "${tableName}" has no primary key. v0.1 requires a single-column PK named "id" or marked .primaryKey(). Use repo.query() for composite/custom keys.`,
+    `Entity "${tableName}" has no primary key. Repository needs a single-column primary key, named "id" or marked .primaryKey(). ${DRIZZLE_HINT}`,
   );
 }
 
@@ -84,8 +121,8 @@ interface DialectAwareDb {
  * is what `query()` is for: it hands back the Drizzle builder, so an arbitrary query stays possible
  * without this class growing a second query language.
  *
- * Two guards are deliberate. The constructor refuses a table with no primary key, because every
- * other method addresses rows by it. And `findById`, `update` and `delete` refuse an id that is
+ * Two guards are deliberate. The constructor refuses a table with no primary key or with a
+ * composite one, because every other method addresses rows by a single column. And `findById`, `update` and `delete` refuse an id that is
  * null, empty or not a string or number — a `DELETE` whose `WHERE` never matched anything usable
  * looks exactly like one that matched every row, and only afterwards.
  *

@@ -151,3 +151,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the NOTICE clause. A modified body under the `Apache-2.0` SPDX identifier is
   effectively a custom license. The root LICENSE and the three package LICENSEs are now
   byte-identical to the canonical text. (getloopscale/loopzero#316)
+
+### Fixed
+
+- `loopzero-orm`: `Repository` refuses a table with a composite primary key, declared with `primaryKey({ columns })`, instead of addressing its rows by the `id` column alone, and points refused tables to Drizzle (#6).
