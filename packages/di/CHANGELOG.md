@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2
+
+### Patch Changes
+
+- 7509e2b: Every decorator throws `ReflectMetadataMissingError` when `reflect-metadata` is not loaded, instead of `TypeError: Reflect.defineMetadata is not a function` at class definition ([#9](https://github.com/getloopscale/loopzero-di/issues/9)).
+- 7509e2b: Registering a provider with an empty string token throws a `TypeError`, as the validation message already said, instead of accepting a blank token ([#7](https://github.com/getloopscale/loopzero-di/issues/7)).
+- 7509e2b: `resolveAsync()` rejects a class whose required primitive or interface constructor parameter has no `@Inject()` token when an earlier parameter resolves asynchronously. It used to construct the instance with `undefined` in that parameter ([#5](https://github.com/getloopscale/loopzero-di/issues/5)).
+- 7286b11: Registering a `useValue` provider with `Scope.REQUEST` or `Scope.TRANSIENT` throws a `TypeError` that names the token. The scope used to be dropped, so the value resolved outside any request and every request got the same object. `Scope.SINGLETON` and no scope are still accepted ([#12](https://github.com/getloopscale/loopzero-di/issues/12)).
+- 7509e2b: Registering a subclass of an `@Injectable()` class throws `MissingInjectableError` unless the subclass carries `@Injectable()` itself. It used to register and then fail at resolve time with advice about `emitDecoratorMetadata` ([#11](https://github.com/getloopscale/loopzero-di/issues/11)).
+
 ## 0.2.1
 
 ### Patch Changes
