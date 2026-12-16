@@ -140,6 +140,8 @@ interface Registration<T = unknown> {
 export class Container {
   private readonly registrations = new Map<Token, Registration>();
   private readonly singletonCache = new Map<Token, unknown>();
+  /** Memo of {@link cacheScope}, cleared whenever a registration changes. */
+  private readonly requestBound = new Map<Token, boolean>();
   private readonly singletonInstances: TrackedInstance[] = [];
   private readonly requestStorage = new AsyncLocalStorage<RequestStore>();
   private readonly options: Required<ContainerOptions>;
@@ -185,6 +187,7 @@ export class Container {
       );
     }
     this.registrations.set(registration.token, registration);
+    this.requestBound.clear();
   }
 
   /**
@@ -515,7 +518,8 @@ export class Container {
   private fromExistingProvider<T>(provider: ExistingProvider<T>): Registration<T> {
     return {
       token: provider.provide,
-      scope: Scope.SINGLETON,
+      // Never cached: the resolvers delegate an alias to its target.
+      scope: Scope.TRANSIENT,
       factory: (ctx) => ctx.resolve(provider.useExisting) as T,
       aliasTarget: provider.useExisting,
       containerOwned: false,
@@ -683,6 +687,13 @@ export class Container {
       throw new CyclicDependencyError([...ctx.path, token]);
     }
 
+    // An alias has no instance of its own: it resolves its target every time, so the target's
+    // scope decides the lifetime.
+    const alias = this.registrations.get(token)?.aliasTarget;
+    if (alias !== undefined) {
+      return this.resolveInContext(alias, this.createContext([...ctx.path, token])) as T;
+    }
+
     // 2. Scope-aware cache lookup
     const cached = this.lookupCache(token);
     if (cached !== undefined) {
@@ -699,7 +710,8 @@ export class Container {
       throw new TokenNotFoundError(token, ctx.path);
     }
 
-    if (registration.scope === Scope.REQUEST) {
+    const scope = this.cacheScope(token, registration);
+    if (scope === Scope.REQUEST) {
       this.assertRequestActive(token);
     }
 
@@ -713,21 +725,21 @@ export class Container {
       // factory runs twice — once here (discarded) and once on async retry —
       // doubling resource creation per resolve and leaking the first instance
       // (it never reaches trackInstance, so dispose() never sees it).
-      this.storeInCache(token, value, registration.scope);
+      this.storeInCache(token, value, scope);
       value.then(
         (resolved) => {
-          this.storeInCache(token, resolved, registration.scope);
-          this.trackInstance(resolved, registration);
+          this.storeInCache(token, resolved, scope);
+          this.trackInstance(resolved, registration, scope);
         },
         () => {
-          this.deleteFromCache(token, registration.scope);
+          this.deleteFromCache(token, scope);
         },
       );
       throw new AsyncProviderInSyncResolveError(token);
     }
 
-    this.storeInCache(token, value, registration.scope);
-    this.trackInstance(value, registration);
+    this.storeInCache(token, value, scope);
+    this.trackInstance(value, registration, scope);
     return value as T;
   }
 
@@ -742,6 +754,14 @@ export class Container {
       throw new CyclicDependencyError([...ctx.path, token]);
     }
 
+    const alias = this.registrations.get(token)?.aliasTarget;
+    if (alias !== undefined) {
+      return this.resolveAsyncInContext(
+        alias,
+        this.createContextAsync([...ctx.path, token]),
+      ) as Promise<T>;
+    }
+
     // 2. Cache lookup — may return a Promise (in-flight factory) or value.
     const cached = this.lookupCache(token);
     if (cached !== undefined) {
@@ -754,7 +774,8 @@ export class Container {
       throw new TokenNotFoundError(token, ctx.path);
     }
 
-    if (registration.scope === Scope.REQUEST) {
+    const scope = this.cacheScope(token, registration);
+    if (scope === Scope.REQUEST) {
       this.assertRequestActive(token);
     }
 
@@ -763,21 +784,21 @@ export class Container {
 
     // 4. Store Promise OR value immediately (so concurrent callers wait).
     if (result instanceof Promise) {
-      this.storeInCache(token, result, registration.scope);
+      this.storeInCache(token, result, scope);
       // Cleanup cache on rejection — never poison the cache.
       result.then(
         (value) => {
-          this.storeInCache(token, value, registration.scope);
-          this.trackInstance(value, registration);
+          this.storeInCache(token, value, scope);
+          this.trackInstance(value, registration, scope);
         },
         () => {
-          this.deleteFromCache(token, registration.scope);
+          this.deleteFromCache(token, scope);
         },
       );
       return result as Promise<T>;
     }
-    this.storeInCache(token, result, registration.scope);
-    this.trackInstance(result, registration);
+    this.storeInCache(token, result, scope);
+    this.trackInstance(result, registration, scope);
     return result as T;
   }
 
@@ -826,9 +847,8 @@ export class Container {
    * have any teardown at all: a class whose only teardown is `@PreDestroy` has no `dispose()`, so
    * testing `isDisposable` alone would silently skip it.
    */
-  private trackInstance(value: unknown, registration: Registration): void {
+  private trackInstance(value: unknown, registration: Registration, scope: Scope): void {
     if (!registration.containerOwned) return;
-    const { scope } = registration;
     if (!isDisposable(value) && !hasPreDestroy(value)) return;
     if (scope === Scope.SINGLETON) {
       this.singletonInstances.push(value);
@@ -838,6 +858,29 @@ export class Container {
       const store = this.requestStorage.getStore();
       store?.instances.push(value);
     }
+  }
+
+  /**
+   * The scope an instance is cached and disposed under. A singleton that depends, directly or
+   * through other providers, on a REQUEST provider is cached per request: caching it once would keep
+   * the first request's instance, which that request disposes when it ends.
+   */
+  private cacheScope(token: Token, registration: Registration): Scope {
+    if (registration.scope !== Scope.SINGLETON) return registration.scope;
+    return this.dependsOnRequest(token, new Set()) ? Scope.REQUEST : Scope.SINGLETON;
+  }
+
+  private dependsOnRequest(token: Token, seen: Set<Token>): boolean {
+    const memo = this.requestBound.get(token);
+    if (memo !== undefined) return memo;
+    if (seen.has(token)) return false;
+    seen.add(token);
+    const found = this.getDirectDependencies(token).some((dep) => {
+      const reg = this.registrations.get(dep);
+      return reg?.scope === Scope.REQUEST || this.dependsOnRequest(dep, seen);
+    });
+    this.requestBound.set(token, found);
+    return found;
   }
 
   private assertRequestActive(token: Token): void {
