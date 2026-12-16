@@ -1,4 +1,4 @@
-import { METADATA_KEYS } from "../internal/metadata.js";
+import { assertReflectMetadata, METADATA_KEYS } from "../internal/metadata.js";
 import type { Token } from "../types.js";
 
 /**
@@ -20,6 +20,7 @@ export function Inject(token: Token): ParameterDecorator {
     _propertyKey: string | symbol | undefined,
     parameterIndex: number,
   ): void => {
+    assertReflectMetadata();
     const existing = Reflect.getMetadata(METADATA_KEYS.INJECT_TOKENS, target);
     const map: Map<number, Token> = existing instanceof Map ? existing : new Map();
     map.set(parameterIndex, token);

@@ -1,4 +1,4 @@
-import { METADATA_KEYS } from "../internal/metadata.js";
+import { assertReflectMetadata, METADATA_KEYS } from "../internal/metadata.js";
 
 /**
  * Marks a constructor parameter as optional. If the corresponding
@@ -19,6 +19,7 @@ export function Optional(): ParameterDecorator {
     _propertyKey: string | symbol | undefined,
     parameterIndex: number,
   ): void => {
+    assertReflectMetadata();
     const existing = Reflect.getMetadata(METADATA_KEYS.OPTIONAL_FLAGS, target);
     const set: Set<number> = existing instanceof Set ? existing : new Set();
     set.add(parameterIndex);

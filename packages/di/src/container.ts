@@ -386,7 +386,7 @@ export class Container {
   }
 
   private validateProvider<T>(provider: Provider<T>): void {
-    if (provider.provide === undefined || provider.provide === null) {
+    if (provider.provide === undefined || provider.provide === null || provider.provide === "") {
       throw new TypeError(
         "Provider.provide must be a class or non-empty string token, got: " +
           String(provider.provide),
@@ -641,17 +641,22 @@ export class Container {
     optionalFlags: ReadonlySet<number>,
     ctx: ResolutionContext,
   ): Promise<T> {
+    // The sync pass stops at the first async dependency, so it never reached the parameters
+    // after it. Check every primitive parameter here, before any dependency starts resolving,
+    // so a required one fails with the same error the sync pass gives.
+    paramTypes.forEach((paramType, index) => {
+      if (injectTokens.get(index) === undefined && isPrimitiveTypeMarker(paramType)) {
+        this.handlePrimitiveParam(target, paramType, index, optionalFlags.has(index));
+      }
+    });
+
     const argPromises: Promise<unknown>[] = paramTypes.map((paramType, index) => {
       const explicit = injectTokens.get(index);
       const isOptional = optionalFlags.has(index);
       const tokenForParam = explicit ?? (paramType as Token);
 
       if (explicit === undefined && isPrimitiveTypeMarker(paramType)) {
-        // Primitive marker without explicit token: tryResolveSync would have
-        // either pushed undefined (optional) or thrown (non-optional). When
-        // we reach here, the sync pass bailed early on an unrelated index;
-        // primitives at this index are necessarily optional (non-optional
-        // would have thrown). Mirror sync behavior: resolve to undefined.
+        // Checked above: only an optional primitive gets this far.
         return Promise.resolve(undefined);
       }
 

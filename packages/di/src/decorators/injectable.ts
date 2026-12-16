@@ -1,4 +1,8 @@
-import { type InjectableMetadata, METADATA_KEYS } from "../internal/metadata.js";
+import {
+  assertReflectMetadata,
+  type InjectableMetadata,
+  METADATA_KEYS,
+} from "../internal/metadata.js";
 import type { Scope } from "../types.js";
 
 /**
@@ -21,6 +25,7 @@ export interface InjectableOptions {
  */
 export function Injectable(options: InjectableOptions = {}): ClassDecorator {
   return (target: object): void => {
+    assertReflectMetadata();
     const metadata: InjectableMetadata =
       options.scope !== undefined ? { scope: options.scope } : {};
     Reflect.defineMetadata(METADATA_KEYS.INJECTABLE, metadata, target);

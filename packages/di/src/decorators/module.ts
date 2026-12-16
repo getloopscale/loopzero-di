@@ -1,3 +1,4 @@
+import { assertReflectMetadata } from "../internal/metadata.js";
 import type { ClassConstructor, Provider, Token } from "../types.js";
 
 /**
@@ -38,6 +39,7 @@ const MODULE_METADATA_KEY = "getloopscale:di:module";
  */
 export function Module(metadata: ModuleMetadata): ClassDecorator {
   return (target: object): void => {
+    assertReflectMetadata();
     Reflect.defineMetadata(MODULE_METADATA_KEY, metadata, target);
   };
 }

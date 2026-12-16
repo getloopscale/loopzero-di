@@ -184,8 +184,8 @@ export class ContainerFrozenError extends Error {
 /**
  * Thrown when `reflect-metadata` is not loaded. The polyfill mutates the
  * global `Reflect` object; without it, the container cannot read decorator
- * metadata. Surfaces at first `resolve()` of a class provider — but the
- * Container constructor also probes proactively.
+ * metadata. Every decorator throws it at class definition, and the first
+ * `resolve()` of a class provider throws it too.
  */
 export class ReflectMetadataMissingError extends Error {
   override readonly name = "ReflectMetadataMissingError" as const;

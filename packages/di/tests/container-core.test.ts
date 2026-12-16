@@ -174,6 +174,30 @@ describe("Container — imperative and declarative @Injectable validation", () =
     const c = new Container();
     expect(() => c.register(Plain)).toThrowError(MissingInjectableError);
   });
+
+  it("rejects an undecorated subclass of an @Injectable() class at register-time", () => {
+    @Injectable()
+    class Db {}
+    @Injectable()
+    class Base {}
+    class Child extends Base {
+      constructor(readonly db: Db) {
+        super();
+      }
+    }
+    const c = new Container();
+    c.register(Db);
+    expect(() => c.register(Child)).toThrowError(MissingInjectableError);
+  });
+
+  it("accepts a subclass that carries its own @Injectable() and reads its own scope", () => {
+    @Injectable({ scope: Scope.TRANSIENT })
+    class Base {}
+    @Injectable()
+    class Child extends Base {}
+    const c = new Container({ providers: [Child] });
+    expect(c.resolve(Child)).toBe(c.resolve(Child));
+  });
 });
 
 describe("Container — Promise-lock cache", () => {
@@ -335,6 +359,17 @@ describe("Container — null/undefined tokens", () => {
   it("register with null token throws TypeError at register-time", () => {
     const c = new Container();
     expect(() => c.register({ provide: null as unknown as string, useValue: 1 })).toThrowError(
+      TypeError,
+    );
+  });
+
+  it("register with an empty string token throws TypeError at register-time", () => {
+    const c = new Container();
+    expect(() => c.register({ provide: "", useValue: 1 })).toThrowError(TypeError);
+  });
+
+  it("declarative providers: [] also reject an empty string token", () => {
+    expect(() => new Container({ providers: [{ provide: "", useValue: 1 }] })).toThrowError(
       TypeError,
     );
   });

@@ -1,4 +1,4 @@
-import { METADATA_KEYS } from "../internal/metadata.js";
+import { assertReflectMetadata, METADATA_KEYS } from "../internal/metadata.js";
 
 /**
  * `@Qualifier(name)` — names which implementation a constructor parameter wants.
@@ -30,6 +30,7 @@ import { METADATA_KEYS } from "../internal/metadata.js";
  */
 export function Qualifier(name: string): ParameterDecorator {
   return (target: object, _propertyKey: string | symbol | undefined, parameterIndex: number) => {
+    assertReflectMetadata();
     const existing: Map<number, string> =
       Reflect.getMetadata(METADATA_KEYS.QUALIFIER_NAMES, target) ?? new Map();
     existing.set(parameterIndex, name);

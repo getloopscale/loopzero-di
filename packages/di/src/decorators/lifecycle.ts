@@ -1,4 +1,4 @@
-import { METADATA_KEYS } from "../internal/metadata.js";
+import { assertReflectMetadata, METADATA_KEYS } from "../internal/metadata.js";
 
 /**
  * `@PostConstruct` — method the container calls once the instance is built and every
@@ -24,6 +24,7 @@ import { METADATA_KEYS } from "../internal/metadata.js";
  * ```
  */
 export function PostConstruct(target: object, propertyKey: string | symbol): void {
+  assertReflectMetadata();
   Reflect.defineMetadata(METADATA_KEYS.POST_CONSTRUCT, propertyKey, target.constructor);
 }
 
@@ -48,5 +49,6 @@ export function PostConstruct(target: object, propertyKey: string | symbol): voi
  * ```
  */
 export function PreDestroy(target: object, propertyKey: string | symbol): void {
+  assertReflectMetadata();
   Reflect.defineMetadata(METADATA_KEYS.PRE_DESTROY, propertyKey, target.constructor);
 }

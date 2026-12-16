@@ -8,6 +8,7 @@
  * `loopzero-di-agent` owns them as `AGENT_METADATA_KEYS`.
  */
 
+import { ReflectMetadataMissingError } from "../errors.js";
 import type { ClassConstructor, Scope, Token } from "../types.js";
 
 export const METADATA_KEYS = {
@@ -141,6 +142,23 @@ export function hasReflectMetadata(): boolean {
 }
 
 /**
+ * Throw `ReflectMetadataMissingError` unless `reflect-metadata` is loaded.
+ *
+ * Every decorator calls this before it writes metadata. Decorators run at class definition,
+ * before any container exists, so without this check a missing import surfaces as
+ * `TypeError: Reflect.defineMetadata is not a function` instead of the error that names the fix.
+ */
+export function assertReflectMetadata(): void {
+  const candidate = Reflect as unknown as { getMetadata?: unknown; defineMetadata?: unknown };
+  if (
+    typeof candidate.getMetadata !== "function" ||
+    typeof candidate.defineMetadata !== "function"
+  ) {
+    throw new ReflectMetadataMissingError();
+  }
+}
+
+/**
  * Read constructor param types emitted by `emitDecoratorMetadata`.
  * Returns `[]` if the class was not decorated OR `emitDecoratorMetadata`
  * is off in the consumer's tsconfig.
@@ -177,10 +195,15 @@ export function readOptionalFlags(target: ClassConstructor): ReadonlySet<number>
  * Read `@Injectable({ scope })` metadata. Returns `undefined` if the class
  * was not decorated. The container then checks `isInjectable()` (or treats
  * it as a registration error).
+ *
+ * Reads the class's OWN metadata. A subclass of a decorated class inherits the
+ * marker through the prototype chain, but TypeScript emits no constructor
+ * metadata for it unless it is decorated itself, so accepting the inherited
+ * marker let an undecorated subclass register and then fail at resolve time.
  */
 export function readInjectableMetadata(target: ClassConstructor): InjectableMetadata | undefined {
   if (!hasReflectMetadata()) return undefined;
-  const out = Reflect.getMetadata(METADATA_KEYS.INJECTABLE, target) as unknown;
+  const out = Reflect.getOwnMetadata(METADATA_KEYS.INJECTABLE, target) as unknown;
   if (out === undefined || out === null) return undefined;
   if (typeof out !== "object") return undefined;
   return out as InjectableMetadata;

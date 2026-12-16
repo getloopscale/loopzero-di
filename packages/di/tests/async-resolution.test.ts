@@ -5,6 +5,7 @@ import {
   Container,
   Inject,
   Injectable,
+  Optional,
   Scope,
 } from "../src/index.js";
 
@@ -153,5 +154,41 @@ describe("Container.runInRequest — REQUEST cache async + sync interplay", () =
     });
     expect(result.first).toBe(42);
     expect(result.second).toBe(42);
+  });
+});
+
+describe("Container.resolveAsync with primitive parameters after an async dependency", () => {
+  it("rejects a required primitive parameter that follows an async dependency", async () => {
+    @Injectable()
+    class Mixed {
+      constructor(
+        @Inject("DB") readonly db: string,
+        readonly url: string,
+      ) {}
+    }
+    const c = new Container({
+      providers: [Mixed, { provide: "DB", useFactory: async () => "db" }],
+    });
+
+    await expect(c.resolveAsync(Mixed)).rejects.toThrowError(
+      /primitive\/interface constructor parameter at index 1/,
+    );
+  });
+
+  it("passes undefined to an optional primitive parameter that follows an async dependency", async () => {
+    @Injectable()
+    class Mixed {
+      constructor(
+        @Inject("DB") readonly db: string,
+        @Optional() readonly url?: string,
+      ) {}
+    }
+    const c = new Container({
+      providers: [Mixed, { provide: "DB", useFactory: async () => "db" }],
+    });
+
+    const mixed = await c.resolveAsync(Mixed);
+    expect(mixed.db).toBe("db");
+    expect(mixed.url).toBeUndefined();
   });
 });

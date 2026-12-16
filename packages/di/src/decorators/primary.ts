@@ -1,4 +1,4 @@
-import { METADATA_KEYS } from "../internal/metadata.js";
+import { assertReflectMetadata, METADATA_KEYS } from "../internal/metadata.js";
 
 /**
  * `@Primary` — marks a class as the preferred implementation of a token.
@@ -30,5 +30,6 @@ import { METADATA_KEYS } from "../internal/metadata.js";
  * ```
  */
 export function Primary(target: abstract new (...args: never) => unknown): void {
+  assertReflectMetadata();
   Reflect.defineMetadata(METADATA_KEYS.PRIMARY, true, target);
 }
