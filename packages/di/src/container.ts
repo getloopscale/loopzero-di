@@ -395,10 +395,29 @@ export class Container {
     if ("useClass" in provider) {
       this.validateClassProvider(provider as ClassProvider<T>);
     }
+    if ("useValue" in provider) {
+      this.validateValueProvider(provider);
+    }
     // ExistingProvider's target is validated lazily (resolve-time) — the
     // chain may legitimately point to another existing provider not yet
-    // registered. ValueProvider needs no validation. FactoryProvider's
+    // registered. FactoryProvider's
     // `inject` tokens are validated lazily.
+  }
+
+  /**
+   * A value provider holds one object the caller built, so it can only be a singleton. The type
+   * declares no `scope`, but the `Provider` union lets an object literal carry one, and the
+   * container used to drop it without a word: a `Scope.REQUEST` value resolved outside any request
+   * and handed the same object to every request.
+   */
+  private validateValueProvider<T>(provider: ValueProvider<T>): void {
+    const scope = (provider as { scope?: Scope }).scope;
+    if (scope === undefined || scope === Scope.SINGLETON) return;
+    throw new TypeError(
+      `Provider ${describeToken(provider.provide)} uses useValue with scope "${scope}", but a ` +
+        "ready-made value is one shared object and cannot be scoped per request or per resolve. " +
+        "Use useFactory to build a new value for each scope, or drop the scope.",
+    );
   }
 
   /**

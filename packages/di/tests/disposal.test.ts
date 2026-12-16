@@ -260,7 +260,7 @@ describe("Container.dispose() — resource ownership", () => {
     expect(disposed).toBe(0);
   });
 
-  it("leaves a REQUEST-scoped handed-in value alone when the request ends", async () => {
+  it("leaves a handed-in value resolved inside a request alone when the request ends", async () => {
     let disposed = 0;
     const handle = {
       dispose(): void {
@@ -268,7 +268,7 @@ describe("Container.dispose() — resource ownership", () => {
       },
     };
     const container = new Container();
-    container.register({ provide: "H", useValue: handle, scope: Scope.REQUEST });
+    container.register({ provide: "H", useValue: handle });
     await container.runInRequest(async () => {
       container.resolve("H");
     });

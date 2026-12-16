@@ -375,6 +375,41 @@ describe("Container — null/undefined tokens", () => {
   });
 });
 
+describe("Container with a scoped useValue provider", () => {
+  it("register refuses a useValue provider with REQUEST scope", () => {
+    const c = new Container();
+    expect(() =>
+      c.register({ provide: "CONFIG", useValue: {}, scope: Scope.REQUEST }),
+    ).toThrowError(/"CONFIG".*cannot be scoped per request/);
+  });
+
+  it("register refuses a useValue provider with TRANSIENT scope", () => {
+    const c = new Container();
+    expect(() =>
+      c.register({ provide: "CONFIG", useValue: {}, scope: Scope.TRANSIENT }),
+    ).toThrowError(TypeError);
+  });
+
+  it("declarative providers: [] also refuse a useValue provider with REQUEST scope", () => {
+    expect(
+      () =>
+        new Container({ providers: [{ provide: "CONFIG", useValue: {}, scope: Scope.REQUEST }] }),
+    ).toThrowError(TypeError);
+  });
+
+  it("accepts a useValue provider with SINGLETON scope or no scope", () => {
+    const value = {};
+    const c = new Container({
+      providers: [
+        { provide: "A", useValue: value, scope: Scope.SINGLETON },
+        { provide: "B", useValue: value },
+      ],
+    });
+    expect(c.resolve("A")).toBe(value);
+    expect(c.resolve("B")).toBe(value);
+  });
+});
+
 describe("Container — string token isolation", () => {
   it("string token does NOT collide with class token of the same name", () => {
     @Injectable()

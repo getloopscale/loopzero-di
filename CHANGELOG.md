@@ -162,3 +162,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `loopzero-orm`: an error thrown by `loopzero-orm/schema-export` passes `instanceof` against the error classes `loopzero-orm` exports, because the two entry points now share one copy of them (#8).
 - `loopzero-di`: every decorator throws `ReflectMetadataMissingError` when `reflect-metadata` is not loaded, instead of a `TypeError` from `Reflect.defineMetadata` (#9).
 - `loopzero-di`: a subclass of an `@Injectable()` class is refused at registration with `MissingInjectableError` unless it carries `@Injectable()` itself (#11).
+- `loopzero-di`: a `useValue` provider with `Scope.REQUEST` or `Scope.TRANSIENT` is refused at registration with a `TypeError`, instead of dropping the scope and sharing one object across requests (#12).
