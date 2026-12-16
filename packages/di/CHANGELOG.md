@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+### Patch Changes
+
+- 22176e5: A `useExisting` alias resolves its target on every call instead of keeping the first instance it saw, so it returns the current request's instance of a `Scope.REQUEST` provider, and `resolveAsync()` reaches an async target through it ([#4](https://github.com/getloopscale/loopzero-di/issues/4)).
+- 22176e5: A singleton that depends, directly or through other providers, on a `Scope.REQUEST` provider is cached per request, so each request gets a fresh instance instead of the one an earlier request disposed ([#10](https://github.com/getloopscale/loopzero-di/issues/10)).
+
 ## 0.2.0
 
 ### Minor Changes

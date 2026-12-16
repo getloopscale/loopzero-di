@@ -1,6 +1,6 @@
 {
   "name": "loopzero-di",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Lightweight TypeScript dependency injection container for the loopzero ecosystem (foundation for loopzero-orm + loopzero-http). NestJS-compatible API with @Injectable, @Inject, @Module + 3 scopes (SINGLETON/TRANSIENT/REQUEST) + agent-aware via loopzero-di-agent.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/getloopscale/loopzero-di#readme",
