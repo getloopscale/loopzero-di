@@ -17,8 +17,8 @@ export interface EvalOptions {
  * Named `EvalDecorator` rather than `Eval` because `eval` is a reserved word in strict mode, and
  * an export nobody can import under its own name is worse than a longer one.
  *
- * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * Records metadata only. Nothing reads it, neither this package nor `loopzero-sdk`, so the
+ * decorator changes no behaviour.
  *
  * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/eval).
  */

@@ -12,8 +12,8 @@ export interface RerankerOptions {
 /**
  * Declare a property as the reranking step that reorders what a retriever returned.
  *
- * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * Records metadata only. Nothing reads it, neither this package nor `loopzero-sdk`, so the
+ * decorator changes no behaviour.
  *
  * @deprecated Records metadata nothing reads. loopzero-sdk has no equivalent to point to.
  */

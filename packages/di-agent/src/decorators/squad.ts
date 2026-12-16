@@ -18,9 +18,10 @@ export interface SquadMetadata {
 }
 
 /**
- * `@Squad(metadata)` — declare a sequential agent team on a property. The DI
- * container / agent provider materializes it into a `createSquad(...)` at wiring
- * time.
+ * `@Squad(metadata)` declares a sequential agent team on a property.
+ *
+ * Records metadata only. Nothing reads it, neither this package nor `loopzero-sdk`, so no squad is
+ * built from it. Build one with the `Squad` class from `loopzero-sdk`.
  *
  * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (Squad).
  */

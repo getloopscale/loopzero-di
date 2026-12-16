@@ -16,8 +16,8 @@ export interface SubAgentOptions {
 /**
  * Declare a property as a subagent this one may delegate to, exposed to the parent as a tool.
  *
- * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * Records metadata only. Nothing reads it, neither this package nor `loopzero-sdk`, so the
+ * decorator changes no behaviour.
  *
  * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/subagents).
  */

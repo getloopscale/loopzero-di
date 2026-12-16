@@ -11,10 +11,11 @@ export interface SubscriptionOptions {
 /**
  * Declare a property as a subscription to an event stream.
  *
- * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * Records metadata only. Nothing reads it, neither this package nor `loopzero-sdk`, so declaring a
+ * subscription delivers no events. To receive them, call `subscribe(name, input, { baseUrl })` from
+ * `loopzero-sdk/subscription` yourself.
  *
- * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/subscription).
+ * @deprecated Records metadata nothing reads. Call `subscribe` from `loopzero-sdk/subscription` instead.
  */
 export function Subscription(options: SubscriptionOptions): PropertyDecorator {
   return (target: object, propertyKey: string | symbol) => {

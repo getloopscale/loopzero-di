@@ -13,8 +13,8 @@ export interface UseSandboxOptions {
 /**
  * Declare that a property's work runs inside a sandbox rather than in this process.
  *
- * Records metadata only. Nothing in this package acts on it — the runtime that does lives in
- * `loopzero-sdk`, which is what lets the declaration and the execution version independently.
+ * Records metadata only. Nothing reads it, neither this package nor `loopzero-sdk`, so the
+ * decorator changes no behaviour.
  *
  * @deprecated Records metadata nothing reads. Use the loopzero-sdk equivalent (loopzero-sdk/sandbox).
  */
