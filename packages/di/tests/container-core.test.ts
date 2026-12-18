@@ -422,3 +422,45 @@ describe("Container — string token isolation", () => {
     expect(c.resolve<string>("Foo")).toBe("string");
   });
 });
+
+describe("Container: @Inject on a constructor without emitted metadata", () => {
+  // `Function.length` counts neither a rest parameter nor one with a default value, so a class
+  // like these looks parameterless when no `design:paramtypes` metadata was emitted.
+  function registerWithoutMetadata(c: Container, target: new (...args: never[]) => unknown): void {
+    Injectable()(target);
+    Inject("x")(target, undefined, 0);
+    c.register(target as new () => unknown);
+  }
+
+  class RestParameter {
+    readonly received: string[];
+    constructor(...xs: string[]) {
+      this.received = xs;
+    }
+  }
+
+  class DefaultParameter {
+    constructor(readonly received = "fallback") {}
+  }
+
+  it("refuses a rest parameter instead of injecting nothing", () => {
+    const c = new Container();
+    c.register({ provide: "x", useValue: "v" });
+    registerWithoutMetadata(c, RestParameter);
+    expect(() => c.resolve(RestParameter)).toThrow(TypeError);
+    expect(() => c.resolve(RestParameter)).toThrow(
+      "Class RestParameter has @Inject() or @Optional() on constructor parameter 0 but no constructor metadata. " +
+        'Add `"emitDecoratorMetadata": true` to your tsconfig.json.',
+    );
+  });
+
+  it("refuses a parameter with a default value instead of using the default", async () => {
+    const c = new Container();
+    c.register({ provide: "x", useValue: "v" });
+    registerWithoutMetadata(c, DefaultParameter);
+    await expect(c.resolveAsync(DefaultParameter)).rejects.toThrow(TypeError);
+    await expect(c.resolveAsync(DefaultParameter)).rejects.toThrow(
+      "Class DefaultParameter has @Inject() or @Optional() on constructor parameter 0 but no constructor metadata.",
+    );
+  });
+});

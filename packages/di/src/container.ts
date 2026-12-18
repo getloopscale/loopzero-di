@@ -568,7 +568,7 @@ export class Container {
     const injectTokens = readInjectTokens(target);
     const optionalFlags = readOptionalFlags(target);
 
-    this.validateMetadata(target, paramTypes);
+    this.validateMetadata(target, paramTypes, [...injectTokens.keys(), ...optionalFlags]);
 
     const syncResult = this.tryResolveSync(target, paramTypes, injectTokens, optionalFlags, ctx);
     if ("args" in syncResult) {
@@ -588,13 +588,31 @@ export class Container {
   /**
    * Detection: zero paramTypes for a class that declares a non-empty
    * constructor strongly suggests emitDecoratorMetadata is off.
+   *
+   * `target.length` counts neither a rest parameter nor one with a default value, so it
+   * cannot be the only signal. A parameter decorated with `@Inject()` or `@Optional()`
+   * beyond the emitted list proves the metadata is missing too; resolving anyway would
+   * skip that parameter and drop the explicit token without a word.
    */
-  private validateMetadata<T>(target: ClassConstructor<T>, paramTypes: readonly unknown[]): void {
+  private validateMetadata<T>(
+    target: ClassConstructor<T>,
+    paramTypes: readonly unknown[],
+    decoratedIndexes: Iterable<number>,
+  ): void {
     if (paramTypes.length === 0 && target.length > 0) {
       throw new TypeError(
         `Class ${target.name} has @Injectable() but no constructor metadata. ` +
           'Add `"emitDecoratorMetadata": true` to your tsconfig.json.',
       );
+    }
+    for (const index of decoratedIndexes) {
+      if (index >= paramTypes.length) {
+        throw new TypeError(
+          `Class ${target.name} has @Inject() or @Optional() on constructor parameter ${index} ` +
+            "but no constructor metadata. " +
+            'Add `"emitDecoratorMetadata": true` to your tsconfig.json.',
+        );
+      }
     }
   }
 
