@@ -192,3 +192,35 @@ describe("Container.resolveAsync with primitive parameters after an async depend
     expect(mixed.url).toBeUndefined();
   });
 });
+
+describe("Container singleton cache with a factory that returns undefined", () => {
+  it("runs an async singleton factory once when it resolves to undefined", async () => {
+    const c = new Container();
+    let calls = 0;
+    c.register({
+      provide: "DB",
+      useFactory: async () => {
+        calls += 1;
+        return undefined;
+      },
+    });
+    expect(await c.resolveAsync("DB")).toBeUndefined();
+    expect(await c.resolveAsync("DB")).toBeUndefined();
+    expect(calls).toBe(1);
+  });
+
+  it("runs a sync singleton factory once when it returns undefined", () => {
+    const c = new Container();
+    let calls = 0;
+    c.register({
+      provide: "DB",
+      useFactory: () => {
+        calls += 1;
+        return undefined;
+      },
+    });
+    expect(c.resolve("DB")).toBeUndefined();
+    expect(c.resolve("DB")).toBeUndefined();
+    expect(calls).toBe(1);
+  });
+});

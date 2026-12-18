@@ -83,6 +83,9 @@ type TrackedInstance = object;
  */
 const ASYNC_CONTEXT = Symbol("loopzero.di.asyncContext");
 
+/** Returned by the cache lookup on a miss, so a cached `undefined` still counts as a hit. */
+const NOT_CACHED: unique symbol = Symbol("loopzero.di.notCached");
+
 function isAsyncContext(ctx: ResolutionContext): boolean {
   return (ctx as unknown as Record<symbol, unknown>)[ASYNC_CONTEXT] === true;
 }
@@ -720,7 +723,7 @@ export class Container {
 
     // 2. Scope-aware cache lookup
     const cached = this.lookupCache(token);
-    if (cached !== undefined) {
+    if (cached !== NOT_CACHED) {
       if (cached instanceof Promise) {
         // Sync resolve hit an async cached promise → user error.
         throw new AsyncProviderInSyncResolveError(token);
@@ -788,7 +791,7 @@ export class Container {
 
     // 2. Cache lookup — may return a Promise (in-flight factory) or value.
     const cached = this.lookupCache(token);
-    if (cached !== undefined) {
+    if (cached !== NOT_CACHED) {
       return cached as T | Promise<T>;
     }
 
@@ -830,11 +833,15 @@ export class Container {
   // Internal: scope-aware cache helpers
   // ─────────────────────────────────────────────────────────────────────
 
+  /**
+   * The cached value for `token`, or {@link NOT_CACHED} when there is none. A factory may
+   * legitimately produce `undefined`, so `undefined` cannot double as the miss marker.
+   */
   private lookupCache(token: Token): unknown {
     if (this.singletonCache.has(token)) return this.singletonCache.get(token);
     const store = this.requestStorage.getStore();
     if (store?.cache.has(token)) return store.cache.get(token);
-    return undefined;
+    return NOT_CACHED;
   }
 
   private storeInCache(token: Token, value: unknown, scope: Scope): void {

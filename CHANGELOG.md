@@ -163,3 +163,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `loopzero-di`: every decorator throws `ReflectMetadataMissingError` when `reflect-metadata` is not loaded, instead of a `TypeError` from `Reflect.defineMetadata` (#9).
 - `loopzero-di`: a subclass of an `@Injectable()` class is refused at registration with `MissingInjectableError` unless it carries `@Injectable()` itself (#11).
 - `loopzero-di`: a `useValue` provider with `Scope.REQUEST` or `Scope.TRANSIENT` is refused at registration with a `TypeError`, instead of dropping the scope and sharing one object across requests (#12).
+- `loopzero-di`: a singleton factory that returns or resolves to `undefined` runs once, instead of running again on every lookup (#14).
