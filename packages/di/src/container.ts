@@ -490,9 +490,13 @@ export class Container {
       factory: (ctx) => {
         // Refactored via Extract Method (D422): delegate sync attempt
         // to tryResolveSyncDeps to keep this lambda below complexity-10.
-        const result = this.tryResolveSyncDeps(injectTokens, ctx);
-        if ("args" in result) {
-          return provider.useFactory(...result.args);
+        // The async path skips the attempt for the reason given in
+        // constructClassWithAsyncFallback.
+        if (!isAsyncContext(ctx)) {
+          const result = this.tryResolveSyncDeps(injectTokens, ctx);
+          if ("args" in result) {
+            return provider.useFactory(...result.args);
+          }
         }
         // Async fallback: await every dep, then invoke factory.
         return Promise.all(injectTokens.map((dep) => ctx.resolveAsync(dep))).then((asyncArgs) =>
@@ -549,8 +553,9 @@ export class Container {
   }
 
   /**
-   * Resolve constructor params + build instance. Tries sync first; if any
-   * dep is async, falls back to awaiting via `resolveAsync`.
+   * Resolve constructor params + build instance. On the sync path tries sync
+   * first and, if any dep is async, falls back to awaiting via `resolveAsync`.
+   * On the async path resolves every dep via `resolveAsync`.
    *
    * Refactored via Extract Method: orchestrates 3 helpers:
    *   - validateMetadata: detect emitDecoratorMetadata off
@@ -570,14 +575,14 @@ export class Container {
 
     this.validateMetadata(target, paramTypes, [...injectTokens.keys(), ...optionalFlags]);
 
-    const syncResult = this.tryResolveSync(target, paramTypes, injectTokens, optionalFlags, ctx);
-    if ("args" in syncResult) {
-      const instance = new target(...syncResult.args);
-      // Every dependency resolved synchronously, but the caller may still be on the
-      // async path — where an async `@PostConstruct` can be awaited rather than refused.
-      return isAsyncContext(ctx)
-        ? runPostConstructAsync(target, instance)
-        : runPostConstructSync(target, instance);
+    // On the async path every dependency goes through `resolveAsync`. Resolving one
+    // synchronously first would refuse a dependency whose `@PostConstruct` is async, and a
+    // dependency that is not cached would be built twice: once by the attempt, once again.
+    if (!isAsyncContext(ctx)) {
+      const syncResult = this.tryResolveSync(target, paramTypes, injectTokens, optionalFlags, ctx);
+      if ("args" in syncResult) {
+        return runPostConstructSync(target, new target(...syncResult.args));
+      }
     }
 
     return this.resolveAllAsync(target, paramTypes, injectTokens, optionalFlags, ctx).then(

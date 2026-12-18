@@ -230,3 +230,53 @@ describe("@PreDestroy", () => {
     expect(closed).toEqual(["good"]);
   });
 });
+
+describe("@PostConstruct on a dependency resolved through resolveAsync", () => {
+  function buildGraph() {
+    const counts = { constructed: 0, initialised: 0 };
+
+    @Injectable()
+    class PriceCache {
+      ready = false;
+      constructor() {
+        counts.constructed += 1;
+      }
+      @PostConstruct
+      async init(): Promise<void> {
+        counts.initialised += 1;
+        this.ready = await Promise.resolve(true);
+      }
+    }
+
+    @Injectable()
+    class Checkout {
+      constructor(readonly cache: PriceCache) {}
+    }
+
+    return { counts, PriceCache, Checkout };
+  }
+
+  it("awaits the async hook of a dependency that was not resolved yet", async () => {
+    const { counts, PriceCache, Checkout } = buildGraph();
+    const container = new Container({ providers: [PriceCache, Checkout] });
+
+    const checkout = await container.resolveAsync(Checkout);
+
+    expect(checkout.cache).toBeInstanceOf(PriceCache);
+    expect(checkout.cache.ready).toBe(true);
+    expect(counts).toEqual({ constructed: 1, initialised: 1 });
+    expect(await container.resolveAsync(PriceCache)).toBe(checkout.cache);
+  });
+
+  it("awaits the async hook of a transient dependency on every resolve", async () => {
+    const { counts, PriceCache, Checkout } = buildGraph();
+    const container = new Container({
+      providers: [{ provide: PriceCache, useClass: PriceCache, scope: Scope.TRANSIENT }, Checkout],
+    });
+
+    const checkout = await container.resolveAsync(Checkout);
+
+    expect(checkout.cache.ready).toBe(true);
+    expect(counts).toEqual({ constructed: 1, initialised: 1 });
+  });
+});
