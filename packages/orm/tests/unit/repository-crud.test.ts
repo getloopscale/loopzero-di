@@ -3,7 +3,12 @@ import { eq } from "drizzle-orm";
 import { type BetterSQLite3Database, drizzle } from "drizzle-orm/better-sqlite3";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { OrmConfigurationError, OrmValidationError, Repository } from "../../src/index.js";
+import {
+  OrmConfigurationError,
+  OrmValidationError,
+  Repository,
+  withAgentContext,
+} from "../../src/index.js";
 
 const users = sqliteTable("users", {
   id: text("id").primaryKey(),
@@ -122,5 +127,34 @@ describe("Repository CRUD", () => {
       const r = new Repository(db, users);
       expect(r._primaryKeyName).toBe("id");
     });
+  });
+});
+
+describe("Repository.update with a patch that sets no column", () => {
+  const EMPTY_PATCH = 'Repository.update on "users" id="u1": the patch sets no column.';
+
+  it("rejects an empty patch with OrmValidationError", async () => {
+    await repo.insert({ id: "u1", name: "Ada", age: 30 });
+    await expect(repo.update("u1", {})).rejects.toThrow(OrmValidationError);
+    await expect(repo.update("u1", {})).rejects.toThrow(EMPTY_PATCH);
+    expect(await repo.findById("u1")).toEqual({ id: "u1", name: "Ada", age: 30 });
+  });
+
+  it("rejects a patch whose every value is undefined with OrmValidationError", async () => {
+    await repo.insert({ id: "u1", name: "Ada", age: 30 });
+    await expect(repo.update("u1", { age: undefined })).rejects.toThrow(EMPTY_PATCH);
+  });
+
+  it("rejects an empty patch when the agent context fills no column", async () => {
+    const tracked = sqliteTable("t", { id: text("id").primaryKey(), agentId: text("agentId") });
+    sqlite.exec(
+      "CREATE TABLE t (id TEXT PRIMARY KEY, agentId TEXT); INSERT INTO t (id) VALUES ('1');",
+    );
+    const trackedRepo = new Repository(drizzle(sqlite), tracked);
+    const update = withAgentContext({ runId: "r" }, () => trackedRepo.update("1", {}));
+    await expect(update).rejects.toThrow(OrmValidationError);
+    await expect(
+      withAgentContext({ runId: "r" }, () => trackedRepo.update("1", {})),
+    ).rejects.toThrow('Repository.update on "t" id="1": the patch sets no column.');
   });
 });

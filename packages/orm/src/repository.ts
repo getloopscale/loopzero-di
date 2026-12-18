@@ -210,6 +210,12 @@ export class Repository<T extends Table> {
   ): Promise<InferSelectModel<T>> {
     assertValidId("update", id);
     const filled = fillAgentColumns(this.table, patch as Record<string, unknown>);
+    // Drizzle drops undefined values and throws a plain Error when none remain.
+    if (Object.values(filled).every((value) => value === undefined)) {
+      throw new OrmValidationError(
+        `Repository.update on "${this.tableName}" id="${id}": the patch sets no column.`,
+      );
+    }
     // biome-ignore lint/suspicious/noExplicitAny: Drizzle generic chain — fluent query builder types are too complex to narrow at call site without importing internal Drizzle types
     const op = this.db.update(this.table).set(filled).where(eq(this.pkColumn, id)) as any;
     if (typeof op.returning === "function") {
