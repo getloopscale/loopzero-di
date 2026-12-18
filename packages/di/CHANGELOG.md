@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+### Patch Changes
+
+- 59fd976: A singleton factory that returns or resolves to `undefined` runs once. The container read a cached `undefined` as a miss and called the factory again on every `resolve()` and `resolveAsync()`, repeating its side effects ([#14](https://github.com/getloopscale/loopzero-di/issues/14)).
+- e7d1377: Resolving a class whose constructor carries `@Inject()` or `@Optional()` on a parameter that has no emitted `design:paramtypes` entry throws a `TypeError` naming the class and the parameter index. A rest parameter or a parameter with a default value is not counted by `Function.length`, so the container used to resolve such a class without the metadata and skip the explicit token, passing an empty array or the default value ([#15](https://github.com/getloopscale/loopzero-di/issues/15)).
+- e15e154: `resolveAsync()` awaits the async `@PostConstruct` hook of a dependency that was not resolved yet. It used to resolve the dependencies of a class or factory synchronously first and threw `AsyncPostConstructInSyncResolveError` for such a dependency. On the async path every dependency now goes through `resolveAsync()` ([#17](https://github.com/getloopscale/loopzero-di/issues/17)).
+
 ## 0.2.2
 
 ### Patch Changes
