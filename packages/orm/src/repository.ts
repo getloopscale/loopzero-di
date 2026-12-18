@@ -19,6 +19,8 @@ function resolveTableName(table: unknown): string {
   return inner?.name ?? "<unknown>";
 }
 
+const DRIZZLE_HINT = "Query it with Drizzle directly, for example db.select().from(table).";
+
 /**
  * The columns of a primary key declared on the table (`primaryKey({ columns })` in the table's
  * extra config), by property name, or undefined when the table declares none.
@@ -36,15 +38,33 @@ function tablePrimaryKeyColumns(
     const name = (entry as { constructor?: { name?: string } })?.constructor?.name ?? "";
     const pkColumns = (entry as { columns?: unknown }).columns;
     if (!name.includes("PrimaryKey") || !Array.isArray(pkColumns)) continue;
-    return pkColumns.map((col) => {
-      const found = Object.entries(columns).find(([, c]) => c === col);
-      return found ? found[0] : String((col as DrizzleColumnMeta).name);
-    });
+    return pkColumns.map((col) => primaryKeyPropertyName(table, columns, col));
   }
   return undefined;
 }
 
-const DRIZZLE_HINT = "Query it with Drizzle directly, for example db.select().from(table).";
+/**
+ * The property name of one column of a table-level primary key. SQLite hands the extra config
+ * the table's own column objects, but pg-core builds separate ones, so a column that is not the
+ * same object is matched by its SQL name. Returning the SQL name itself would look up the wrong
+ * property, or none, whenever the two names differ.
+ */
+function primaryKeyPropertyName(
+  table: Table,
+  columns: Record<string, Column>,
+  col: unknown,
+): string {
+  const byIdentity = Object.entries(columns).find(([, c]) => c === col);
+  if (byIdentity !== undefined) return byIdentity[0];
+  const sqlName = (col as DrizzleColumnMeta | null)?.name;
+  const byName = Object.entries(columns).find(
+    ([, c]) => (c as unknown as DrizzleColumnMeta).name === sqlName,
+  );
+  if (byName !== undefined) return byName[0];
+  throw new OrmConfigurationError(
+    `Entity "${resolveTableName(table)}" declares a primary key on column "${String(sqlName)}", which is not one of its columns. ${DRIZZLE_HINT}`,
+  );
+}
 
 function detectPrimaryKey(table: Table): { name: string; column: Column } {
   const columns = getTableColumns(table) as Record<string, Column>;

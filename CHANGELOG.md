@@ -166,3 +166,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `loopzero-di`: a singleton factory that returns or resolves to `undefined` runs once, instead of running again on every lookup (#14).
 - `loopzero-di`: a class with `@Inject()` or `@Optional()` on a constructor parameter that has no emitted metadata is refused with a `TypeError` naming the parameter index, instead of resolving with the explicit token skipped (#15).
 - `loopzero-di`: `resolveAsync()` awaits the async `@PostConstruct` hook of a dependency that was not resolved yet, instead of rejecting with `AsyncPostConstructInSyncResolveError` (#17).
+- `loopzero-orm`: `Repository` addresses rows by the column of a single-column primary key declared on a PostgreSQL table, instead of a different column whose property is named like the key's SQL column, or no column at all (#16).
