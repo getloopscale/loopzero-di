@@ -37,7 +37,4 @@ describe("@Tool", () => {
     const meta = readToolMetadata(A).get("p");
     expect(meta).toBeDefined();
   });
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

@@ -51,8 +51,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:coverage": "vitest run --coverage --passWithNoTests",
-    "docs:json": "typedoc --options typedoc.json"
+    "test:coverage": "vitest run --coverage --passWithNoTests"
   },
   "keywords": [
     "orm",
@@ -77,8 +76,6 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.0",
-    "@stryker-mutator/core": "^9.6.1",
-    "@stryker-mutator/vitest-runner": "^9.6.1",
     "@swc/core": "^1.15.40",
     "loopzero-di": "workspace:*",
     "@types/better-sqlite3": "^7.6.13",
@@ -87,7 +84,6 @@
     "drizzle-orm": "^0.36.4",
     "reflect-metadata": "^0.2.0",
     "tsup": "^8.5.0",
-    "typedoc": "^0.28.19",
     "typescript": "^5.8.0",
     "unplugin-swc": "^1.5.9",
     "vitest": "^4.1.8"

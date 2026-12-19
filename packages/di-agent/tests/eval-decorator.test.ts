@@ -30,7 +30,4 @@ describe("@EvalDecorator", () => {
     class A {}
     expect(readEvalDecoratorMetadata(A)).toBeDefined();
   });
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

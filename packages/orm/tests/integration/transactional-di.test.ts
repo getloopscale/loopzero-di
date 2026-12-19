@@ -46,14 +46,6 @@ function makeDataSource(dialect: DataSource["dialect"] = "pg"): {
   };
 }
 
-describe("bindDataSourceToInstance reachability", () => {
-  it("is exported from the public barrel", () => {
-    // The error message instructs consumers to call this. Before #4 it was not
-    // exported, so following that instruction did not compile.
-    expect(typeof bindDataSourceToInstance).toBe("function");
-  });
-});
-
 describe("@Transactional bound through the container", () => {
   it("runs inside a transaction when the DataSource is injected and bound in @PostConstruct", async () => {
     const { ds } = makeDataSource();

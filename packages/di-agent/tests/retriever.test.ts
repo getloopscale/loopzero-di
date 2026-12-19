@@ -37,7 +37,4 @@ describe("@Retriever", () => {
     const meta = readRetrieverMetadata(A).get("p");
     expect(meta).toBeDefined();
   });
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

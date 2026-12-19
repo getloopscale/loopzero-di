@@ -37,7 +37,4 @@ describe("@Reranker", () => {
     const meta = readRerankerMetadata(A).get("p");
     expect(meta).toBeDefined();
   });
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

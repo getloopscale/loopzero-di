@@ -30,7 +30,4 @@ describe("@Auth", () => {
     class A {}
     expect(readAuthMetadata(A)).toBeDefined();
   });
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

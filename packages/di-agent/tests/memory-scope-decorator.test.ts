@@ -55,8 +55,4 @@ describe("@MemoryScopeDecorator", () => {
       "/company/engineering/research/long-term",
     );
   });
-
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

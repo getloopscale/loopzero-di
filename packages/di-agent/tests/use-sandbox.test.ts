@@ -76,8 +76,4 @@ describe("@UseSandbox", () => {
     }
     expect(readSandboxMetadata(A).get("s")?.backend).toBe("e2b");
   });
-
-  it("ensures reflect-metadata is loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });

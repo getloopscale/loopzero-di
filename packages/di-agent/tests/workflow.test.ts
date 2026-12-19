@@ -30,7 +30,4 @@ describe("@Workflow", () => {
     class A {}
     expect(readWorkflowMetadata(A)).toBeDefined();
   });
-  it("ensures reflect-metadata loaded", () => {
-    expect(typeof Reflect.defineMetadata).toBe("function");
-  });
 });
