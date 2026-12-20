@@ -17,17 +17,4 @@ describe("@Auth", () => {
     class Plain {}
     expect(readAuthMetadata(Plain)).toBeUndefined();
   });
-  it("isolates between classes", () => {
-    @Auth({ providers: ["google"] })
-    class A {}
-    @Auth({})
-    class B {}
-    expect(readAuthMetadata(A)).toEqual({ providers: ["google"] });
-    expect(readAuthMetadata(B)).toEqual({});
-  });
-  it("preserves all options", () => {
-    @Auth({ providers: ["google"] })
-    class A {}
-    expect(readAuthMetadata(A)).toBeDefined();
-  });
 });

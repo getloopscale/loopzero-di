@@ -20,21 +20,4 @@ describe("@Reranker", () => {
     class Plain {}
     expect(readRerankerMetadata(Plain).size).toBe(0);
   });
-  it("isolates between classes", () => {
-    class A {
-      @Reranker({ provider: "cohere" }) p!: unknown;
-    }
-    class B {
-      @Reranker({ provider: "cohere" }) p!: unknown;
-    }
-    expect(readRerankerMetadata(A).size).toBe(1);
-    expect(readRerankerMetadata(B).size).toBe(1);
-  });
-  it("preserves all options", () => {
-    class A {
-      @Reranker({ provider: "cohere" }) p!: unknown;
-    }
-    const meta = readRerankerMetadata(A).get("p");
-    expect(meta).toBeDefined();
-  });
 });

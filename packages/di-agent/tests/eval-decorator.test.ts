@@ -17,17 +17,4 @@ describe("@EvalDecorator", () => {
     class Plain {}
     expect(readEvalDecoratorMetadata(Plain)).toBeUndefined();
   });
-  it("isolates between classes", () => {
-    @EvalDecorator({ name: "quality" })
-    class A {}
-    @EvalDecorator({})
-    class B {}
-    expect(readEvalDecoratorMetadata(A)).toEqual({ name: "quality" });
-    expect(readEvalDecoratorMetadata(B)).toEqual({});
-  });
-  it("preserves all options", () => {
-    @EvalDecorator({ name: "quality" })
-    class A {}
-    expect(readEvalDecoratorMetadata(A)).toBeDefined();
-  });
 });

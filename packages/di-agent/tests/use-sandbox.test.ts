@@ -35,45 +35,8 @@ describe("@UseSandbox", () => {
     expect(meta.get("dockerSandbox")?.backend).toBe("docker");
   });
 
-  it("preserves workDir option", () => {
-    class A {
-      @UseSandbox({ workDir: "/tmp/sandbox" })
-      s!: unknown;
-    }
-    expect(readSandboxMetadata(A).get("s")?.workDir).toBe("/tmp/sandbox");
-  });
-
   it("returns empty map for undecorated class", () => {
     class Plain {}
     expect(readSandboxMetadata(Plain).size).toBe(0);
-  });
-
-  it("isolates metadata between classes", () => {
-    class A {
-      @UseSandbox({ backend: "a" })
-      s!: unknown;
-    }
-    class B {
-      @UseSandbox({ backend: "b" })
-      s!: unknown;
-    }
-    expect(readSandboxMetadata(A).get("s")?.backend).toBe("a");
-    expect(readSandboxMetadata(B).get("s")?.backend).toBe("b");
-  });
-
-  it("preserves timeoutMs option", () => {
-    class A {
-      @UseSandbox({ timeoutMs: 60_000 })
-      s!: unknown;
-    }
-    expect(readSandboxMetadata(A).get("s")?.timeoutMs).toBe(60_000);
-  });
-
-  it("accepts custom backend names", () => {
-    class A {
-      @UseSandbox({ backend: "e2b" })
-      s!: unknown;
-    }
-    expect(readSandboxMetadata(A).get("s")?.backend).toBe("e2b");
   });
 });

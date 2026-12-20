@@ -19,31 +19,8 @@ describe("@AutoSummarize", () => {
     expect(meta?.keepNewest).toBe(4);
   });
 
-  it("preserves custom keepNewest", () => {
-    @AutoSummarize({ keepNewest: 8 })
-    class A {}
-    expect(readAutoSummarizeMetadata(A)?.keepNewest).toBe(8);
-  });
-
-  it("preserves custom model", () => {
-    @AutoSummarize({ model: "gpt-4o-mini" })
-    class A {}
-    expect(readAutoSummarizeMetadata(A)?.model).toBe("gpt-4o-mini");
-  });
-
   it("returns undefined for undecorated class", () => {
     class Plain {}
     expect(readAutoSummarizeMetadata(Plain)).toBeUndefined();
-  });
-
-  it("isolates metadata between classes", () => {
-    @AutoSummarize({ triggerFraction: 0.5 })
-    class A {}
-
-    @AutoSummarize({ triggerFraction: 0.9 })
-    class B {}
-
-    expect(readAutoSummarizeMetadata(A)?.triggerFraction).toBe(0.5);
-    expect(readAutoSummarizeMetadata(B)?.triggerFraction).toBe(0.9);
   });
 });

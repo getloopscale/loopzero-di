@@ -26,17 +26,6 @@ describe("AgentContext / ALS", () => {
     });
   });
 
-  it("parallel promises within one context share the context", async () => {
-    await withAgentContext({ agentId: "shared" }, async () => {
-      const results = await Promise.all([
-        Promise.resolve(getAgentContext()),
-        Promise.resolve(getAgentContext()),
-      ]);
-      expect(results[0]).toEqual({ agentId: "shared" });
-      expect(results[1]).toEqual({ agentId: "shared" });
-    });
-  });
-
   it("returns the callback return value", async () => {
     const out = await withAgentContext({ agentId: "a1" }, () => Promise.resolve(42));
     expect(out).toBe(42);

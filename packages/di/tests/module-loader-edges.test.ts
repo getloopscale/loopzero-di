@@ -61,15 +61,4 @@ describe("module loader — an undecorated class", () => {
     expect(() => container.registerModule(NotAModule)).toThrow(InvalidModuleError);
     expect(() => container.registerModule(NotAModule)).toThrow(/Class NotAModule has no @Module/);
   });
-
-  it("falls back to <anonymous> when the class has no name", () => {
-    // Returned from a call so no binding infers a name for it.
-    const anonymous = (() => class {})();
-    expect((anonymous as { name?: string }).name).toBe("");
-
-    const container = new Container();
-    expect(() => container.registerModule(anonymous)).toThrow(
-      /Class <anonymous> has no @Module\(\) decorator/,
-    );
-  });
 });

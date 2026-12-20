@@ -6,7 +6,6 @@ import {
   CyclicModuleImportError,
   Injectable,
   InvalidExportError,
-  InvalidModuleError,
   Module,
 } from "../src/index.js";
 
@@ -64,26 +63,6 @@ describe("@Module() decorator + Container.registerModule()", () => {
     const c = new Container();
     c.registerModule(AppModule);
     expect(c.has(Foo)).toBe(true);
-  });
-});
-
-describe("@Module — undecorated class throws InvalidModuleError", () => {
-  it("registerModule on undecorated class throws InvalidModuleError", () => {
-    class PlainModule {}
-    const c = new Container();
-    expect(() => c.registerModule(PlainModule)).toThrowError(InvalidModuleError);
-  });
-
-  it("error message points to the missing @Module() decorator", () => {
-    class NoDecorator {}
-    const c = new Container();
-    try {
-      c.registerModule(NoDecorator);
-      expect.fail("should have thrown");
-    } catch (err) {
-      expect((err as Error).message).toContain("@Module()");
-      expect((err as Error).message).toContain("NoDecorator");
-    }
   });
 });
 

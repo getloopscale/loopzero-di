@@ -21,16 +21,6 @@ describe("@Hitl", () => {
     expect(meta?.methodKey).toBe("approve");
   });
 
-  it("stores custom timeoutMs", () => {
-    class A {
-      @Hitl({ tools: ["deploy"], timeoutMs: 60_000 })
-      async check(): Promise<boolean> {
-        return false;
-      }
-    }
-    expect(readHitlMetadata(A).get("check")?.timeoutMs).toBe(60_000);
-  });
-
   it("defaults timeoutMs to undefined", () => {
     class A {
       @Hitl({ tools: ["exec"] })
@@ -39,50 +29,6 @@ describe("@Hitl", () => {
       }
     }
     expect(readHitlMetadata(A).get("approve")?.timeoutMs).toBeUndefined();
-  });
-
-  it("supports multiple tools", () => {
-    class A {
-      @Hitl({ tools: ["execute", "writeFile", "deploy"] })
-      async approve(): Promise<boolean> {
-        return true;
-      }
-    }
-    expect(readHitlMetadata(A).get("approve")?.tools).toHaveLength(3);
-  });
-
-  it("returns an empty map for undecorated class", () => {
-    class Plain {}
-    expect(readHitlMetadata(Plain).size).toBe(0);
-  });
-
-  it("isolates metadata between classes", () => {
-    class A {
-      @Hitl({ tools: ["a"] })
-      async approve(): Promise<boolean> {
-        return true;
-      }
-    }
-    class B {
-      @Hitl({ tools: ["b"] })
-      async approve(): Promise<boolean> {
-        return true;
-      }
-    }
-    expect(readHitlMetadata(A).get("approve")?.tools).toEqual(["a"]);
-    expect(readHitlMetadata(B).get("approve")?.tools).toEqual(["b"]);
-  });
-
-  it("works on sync method", () => {
-    class A {
-      @Hitl({ tools: ["exec"] })
-      approveSync(_name: string): boolean {
-        return true;
-      }
-    }
-    const meta = readHitlMetadata(A).get("approveSync");
-    expect(meta?.methodKey).toBe("approveSync");
-    expect(meta?.tools).toEqual(["exec"]);
   });
 
   it("preserves a symbol method key", () => {

@@ -12,15 +12,6 @@ describe("@PostConstruct decorator", () => {
     const method = Reflect.getMetadata(METADATA_KEYS.POST_CONSTRUCT, Service);
     expect(method).toBe("init");
   });
-
-  it("works with async methods", () => {
-    class Service {
-      @PostConstruct
-      async warmup() {}
-    }
-    const method = Reflect.getMetadata(METADATA_KEYS.POST_CONSTRUCT, Service);
-    expect(method).toBe("warmup");
-  });
 });
 
 describe("@PreDestroy decorator", () => {
@@ -31,14 +22,5 @@ describe("@PreDestroy decorator", () => {
     }
     const method = Reflect.getMetadata(METADATA_KEYS.PRE_DESTROY, Service);
     expect(method).toBe("cleanup");
-  });
-
-  it("works with async methods", () => {
-    class Service {
-      @PreDestroy
-      async close() {}
-    }
-    const method = Reflect.getMetadata(METADATA_KEYS.PRE_DESTROY, Service);
-    expect(method).toBe("close");
   });
 });

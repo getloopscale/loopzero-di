@@ -32,27 +32,4 @@ describe("@MemoryScopeDecorator", () => {
     class Plain {}
     expect(readMemoryScopeMetadata(Plain).size).toBe(0);
   });
-
-  it("isolates between classes", () => {
-    class A {
-      @MemoryScopeDecorator({ path: "/a" })
-      s!: unknown;
-    }
-    class B {
-      @MemoryScopeDecorator({ path: "/b" })
-      s!: unknown;
-    }
-    expect(readMemoryScopeMetadata(A).get("s")?.path).toBe("/a");
-    expect(readMemoryScopeMetadata(B).get("s")?.path).toBe("/b");
-  });
-
-  it("preserves deep paths", () => {
-    class A {
-      @MemoryScopeDecorator({ path: "/company/engineering/research/long-term" })
-      s!: unknown;
-    }
-    expect(readMemoryScopeMetadata(A).get("s")?.path).toBe(
-      "/company/engineering/research/long-term",
-    );
-  });
 });

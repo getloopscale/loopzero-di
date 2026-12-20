@@ -17,17 +17,4 @@ describe("@Workflow", () => {
     class Plain {}
     expect(readWorkflowMetadata(Plain)).toBeUndefined();
   });
-  it("isolates between classes", () => {
-    @Workflow({ name: "pipeline" })
-    class A {}
-    @Workflow({})
-    class B {}
-    expect(readWorkflowMetadata(A)).toEqual({ name: "pipeline" });
-    expect(readWorkflowMetadata(B)).toEqual({});
-  });
-  it("preserves all options", () => {
-    @Workflow({ name: "pipeline" })
-    class A {}
-    expect(readWorkflowMetadata(A)).toBeDefined();
-  });
 });

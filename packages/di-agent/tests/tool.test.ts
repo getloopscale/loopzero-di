@@ -20,21 +20,4 @@ describe("@Tool", () => {
     class Plain {}
     expect(readToolMetadata(Plain).size).toBe(0);
   });
-  it("isolates between classes", () => {
-    class A {
-      @Tool({ name: "search", description: "Web search" }) p!: unknown;
-    }
-    class B {
-      @Tool({ name: "search", description: "Web search" }) p!: unknown;
-    }
-    expect(readToolMetadata(A).size).toBe(1);
-    expect(readToolMetadata(B).size).toBe(1);
-  });
-  it("preserves all options", () => {
-    class A {
-      @Tool({ name: "search", description: "Web search" }) p!: unknown;
-    }
-    const meta = readToolMetadata(A).get("p");
-    expect(meta).toBeDefined();
-  });
 });

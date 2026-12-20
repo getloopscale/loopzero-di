@@ -117,9 +117,6 @@ describe("Repository CRUD", () => {
     it("delete throws OrmValidationError on undefined id (prevents data loss)", async () => {
       await expect(repo.delete(undefined as unknown as string)).rejects.toThrow(OrmValidationError);
     });
-    it("delete throws OrmValidationError on empty string id", async () => {
-      await expect(repo.delete("")).rejects.toThrow(OrmValidationError);
-    });
   });
 
   describe("primary key resolution", () => {

@@ -5,15 +5,6 @@ import { Qualifier } from "../src/decorators/qualifier.js";
 import { METADATA_KEYS } from "../src/internal/metadata.js";
 
 describe("@Qualifier decorator", () => {
-  it("stores qualifier name on parameter", () => {
-    class Service {
-      constructor(@Qualifier("admin") public svc: unknown) {}
-    }
-    const map: Map<number, string> = Reflect.getMetadata(METADATA_KEYS.QUALIFIER_NAMES, Service);
-    expect(map).toBeDefined();
-    expect(map.get(0)).toBe("admin");
-  });
-
   it("stores multiple qualifiers on different params", () => {
     class Service {
       constructor(

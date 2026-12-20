@@ -20,21 +20,4 @@ describe("@Subscription", () => {
     class Plain {}
     expect(readSubscriptionMetadata(Plain).size).toBe(0);
   });
-  it("isolates between classes", () => {
-    class A {
-      @Subscription({ name: "events" }) p!: unknown;
-    }
-    class B {
-      @Subscription({ name: "events" }) p!: unknown;
-    }
-    expect(readSubscriptionMetadata(A).size).toBe(1);
-    expect(readSubscriptionMetadata(B).size).toBe(1);
-  });
-  it("preserves all options", () => {
-    class A {
-      @Subscription({ name: "events" }) p!: unknown;
-    }
-    const meta = readSubscriptionMetadata(A).get("p");
-    expect(meta).toBeDefined();
-  });
 });

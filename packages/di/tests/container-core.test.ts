@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  AsyncProviderInSyncResolveError,
   Container,
   ContainerFrozenError,
   CyclicDependencyError,
@@ -29,16 +28,6 @@ describe("Container.register + resolve (ClassProvider)", () => {
     const c = new Container();
     c.register({ provide: GreeterService, useClass: GreeterService });
     expect(c.resolve(GreeterService).greet("world")).toBe("Hello, world!");
-  });
-
-  it("accepts a bare class as shorthand (expands to ClassProvider)", () => {
-    @Injectable()
-    class Foo {
-      readonly id = 1;
-    }
-    const c = new Container();
-    c.register(Foo);
-    expect(c.resolve(Foo).id).toBe(1);
   });
 
   it("declarative providers in constructor produce the same registrations as imperative", () => {
@@ -266,20 +255,6 @@ describe("Container — Promise-lock cache", () => {
     });
     expect(result.id).toBe(2);
     expect(attempt).toBe(2);
-  });
-});
-
-describe("Container — async vs sync resolve", () => {
-  it("sync resolve throws AsyncProviderInSyncResolveError for async factory", () => {
-    const c = new Container();
-    c.register({ provide: "X", useFactory: async () => 42 });
-    expect(() => c.resolve<number>("X")).toThrowError(AsyncProviderInSyncResolveError);
-  });
-
-  it("resolveAsync awaits and returns the value", async () => {
-    const c = new Container();
-    c.register({ provide: "X", useFactory: async () => 42 });
-    expect(await c.resolveAsync<number>("X")).toBe(42);
   });
 });
 

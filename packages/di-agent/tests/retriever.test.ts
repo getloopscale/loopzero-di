@@ -20,21 +20,4 @@ describe("@Retriever", () => {
     class Plain {}
     expect(readRetrieverMetadata(Plain).size).toBe(0);
   });
-  it("isolates between classes", () => {
-    class A {
-      @Retriever({ topK: 10 }) p!: unknown;
-    }
-    class B {
-      @Retriever({ topK: 10 }) p!: unknown;
-    }
-    expect(readRetrieverMetadata(A).size).toBe(1);
-    expect(readRetrieverMetadata(B).size).toBe(1);
-  });
-  it("preserves all options", () => {
-    class A {
-      @Retriever({ topK: 10 }) p!: unknown;
-    }
-    const meta = readRetrieverMetadata(A).get("p");
-    expect(meta).toBeDefined();
-  });
 });

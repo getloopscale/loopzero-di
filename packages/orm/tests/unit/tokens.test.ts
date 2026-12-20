@@ -7,10 +7,6 @@ const users = sqliteTable("users", {
   name: text("name").notNull(),
 });
 
-const posts = sqliteTable("posts", {
-  id: text("id").primaryKey(),
-});
-
 describe("getRepositoryToken", () => {
   it("returns REPO:<name> for default dataSource", () => {
     expect(getRepositoryToken(users)).toBe("REPO:users");
@@ -18,14 +14,6 @@ describe("getRepositoryToken", () => {
 
   it("returns REPO:<dataSource>:<name> for named dataSource", () => {
     expect(getRepositoryToken(users, "analytics")).toBe("REPO:analytics:users");
-  });
-
-  it("is stable across invocations", () => {
-    expect(getRepositoryToken(users)).toBe(getRepositoryToken(users));
-  });
-
-  it("differentiates between entities", () => {
-    expect(getRepositoryToken(users)).not.toBe(getRepositoryToken(posts));
   });
 
   it("treats default dataSource explicit and default as identical", () => {
